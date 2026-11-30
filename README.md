@@ -60,3 +60,5 @@ pnpm lint                   # ESLint
 - Las plantillas HTML estáticas `portfolio-details.html`, `service-details.html` y `starter-page.html` del template original quedan **fuera de este nuevo proyecto** (se reemplazan por `/portfolio/[slug]` y `/services/[slug]`).
 - El contenido del sitio está basado en el perfil real de LinkedIn de Haleym (extraído en `linkedin-profile.md`): About, Resume, Skills, Stats, Portfolio, Services y Testimonials usan datos reales. Los porcentajes de Skills son estimaciones y las imágenes de Portfolio/Testimonials son placeholders del template — reemplazar cuando haya assets propios.
 - El sidebar fijo de Header se muestra en `xl:` (≥1280px). En móvil es un drawer que se activa con el botón toggle.
+
+copyright 2026 Haleym Hidalgo M
