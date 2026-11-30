@@ -17,13 +17,6 @@ export interface Profile {
   title: string;
   city: string;
   bio: string[];
-  birthday: string;
-  age: string;
-  website: string;
-  phone: string;
-  email: string;
-  degree: string;
-  freelance: string;
   profileImage: string;
   heroBackground: string;
   social: SocialLink[];
@@ -37,9 +30,9 @@ export interface Profile {
 }
 
 export const profile: Profile = {
-  name: "Haleym Hidalgo M",
-  tagline: "Lead Tech, Full stack Developer, Freelancer",
-  typedRoles: ["Lead Tech", "Full stack Developer", "Freelancer"],
+  name: "Haleym Hidalgo Moyetones",
+  tagline: "AI Engineer | Software Engineer Senior | Technical Leader",
+  typedRoles: ["AI Engineer", "Software Engineer Senior", "Technical Leader"],
   title: "AI Engineer | Software Engineer Senior | Desarrollador Technical Leader.",
   city: "Gran Santiago, Chile",
   bio: [
@@ -50,13 +43,6 @@ export const profile: Profile = {
     "Versatilidad Full Stack: Mi background profundo en Backend (PHP/Laravel/Symfony, Python/Django) y Frontend moderno (React, Next.js, React Native) me permite tener una visión 360° de los proyectos.",
     "A lo largo de mi carrera en sectores públicos y privados, he liderado la modernización de plataformas y optimización de bases de datos (Oracle, PostgreSQL), siempre bajo metodologías ágiles. Busco aportar mi experiencia para liderar equipos técnicos que prioricen la calidad, la eficiencia y el impacto real en el usuario. Si buscas un perfil que combine profundidad técnica con visión estratégica, conectemos.",
   ],
-  birthday: "1 May 1995",
-  age: "30",
-  website: "www.example.com",
-  phone: "+123 456 7890",
-  email: "email@example.com",
-  degree: "Master",
-  freelance: "Available",
   profileImage: "/img/my-profile-img.jpg",
   heroBackground: "/img/hero-bg.jpg",
   social: [
@@ -97,10 +83,9 @@ export const profile: Profile = {
     { label: "Frontend", value: "React · Next.js · React Native", icon: "bi-window-stack" },
   ],
   contact: {
-    address: "A108 Adam Street, New York, NY 535022",
-    phone: "+1 5589 55488 55",
-    email: "info@example.com",
-    mapEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d48389.78314118045!2d-74.006138!3d40.710059!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a22a3bda30d%3A0xb89d1fe6bc499443!2sDowntown%20Conference%20Center!5e0!3m2!1sen!2sus!4v1676961268712!5m2!1sen!2sus",
+    address: "Gran Santiago, Chile",
+    phone: "",
+    email: "haleymhm@gmail.com",
+    mapEmbedUrl: "https://www.google.com/maps?q=Gran+Santiago,+Chile&output=embed",
   },
 };

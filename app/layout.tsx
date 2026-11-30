@@ -14,13 +14,25 @@ const raleway = Raleway({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://haleymhidalgom.vercel.app"),
-  title: "Haleym Hidalgo M — Lead Tech, Full stack Developer, Freelancer",
+  title: "Haleym Hidalgo Moyetones — AI Engineer | Software Engineer Senior | Technical Leader",
   description:
-    "Personal portfolio of Haleym Hidalgo M. UI/UX Designer & Web Developer showcasing resume, projects, services, and contact information.",
-  keywords: ["portfolio", "developer", "full stack", "lead tech", "haleym hidalgo"],
+    "Portafolio de Haleym Hidalgo Moyetones — AI Engineer y Technical Leader con 20 años de experiencia en desarrollo full stack, migraciones de sistemas legacy y arquitectura de software.",
+  keywords: [
+    "portfolio",
+    "developer",
+    "full stack",
+    "AI engineer",
+    "technical leader",
+    "haleym hidalgo moyetones",
+    "php",
+    "react",
+    "next.js",
+    "python",
+  ],
   openGraph: {
-    title: "Haleym Hidalgo M — Portfolio",
-    description: "Lead Tech, Full stack Developer, Freelancer",
+    title: "Haleym Hidalgo Moyetones — Portfolio",
+    description:
+      "AI Engineer | Software Engineer Senior | Technical Leader · 20 años de experiencia",
     type: "website",
     images: [{ url: "/img/my-profile-img.jpg" }],
   },

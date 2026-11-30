@@ -2,43 +2,38 @@ export interface Testimonial {
   quote: string;
   name: string;
   role: string;
-  image: string;
+  image?: string;
 }
 
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.",
-    name: "Saul Goodman",
-    role: "Ceo & Founder",
-    image: "/img/testimonials/testimonials-1.jpg",
+      "Excelente programador y trabajador. Atento a los detalles en los sistemas que desarrolla. Siempre presto a escuchar sugerencias.",
+    name: "Juan Cecilio Duran Romero",
+    role: "Software Engineer II | NodeJs | TS | NestJs | Python | AWS",
   },
   {
     quote:
-      "Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.",
-    name: "Sara Wilsson",
-    role: "Designer",
-    image: "/img/testimonials/testimonials-2.jpg",
+      "Un excelente trabajador, programador, proactivo, cumple con las entregas a tiempo. Fui su jefe en TIC en la UNELLEZ y después pasó a ser parte de dos investigaciones dentro de la UNELLEZ. Ordenado y responsable en los niveles de seguridad al desarrollar software. Sabe trabajar en equipo y bajo presión.",
+    name: "Dr. Darjeling Silva, PhD",
+    role: "Mentora de Proyectos, Tesis Doctorales y Diseños Curriculares",
   },
   {
     quote:
-      "Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.",
-    name: "Jena Karlis",
-    role: "Store Owner",
-    image: "/img/testimonials/testimonials-3.jpg",
+      "We worked in the same department and participated in the improvements of our services. Haleym was key part in the development and customization of the ERP software using our software stack (LAMP + PostgreSQL). Challenges was part of our day by day and even in hard conditions Haleym always delivered.",
+    name: "Francesco Bortolussi",
+    role: "Solution Architecture Sr Manager at OverIT",
   },
   {
     quote:
-      "Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.",
-    name: "Matt Brandon",
-    role: "Freelancer",
-    image: "/img/testimonials/testimonials-4.jpg",
+      "Persona proactiva y muy profesional. Excelente desarrollador.",
+    name: "Raúl Mercado",
+    role: "IT administrator at FinSANA",
   },
   {
     quote:
-      "Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.",
-    name: "John Larson",
-    role: "Entrepreneur",
-    image: "/img/testimonials/testimonials-5.jpg",
+      "Es un desarrollador muy capaz, con una gran visión y muy metódico. Además posee un muy buen nivel de habilidades blandas, que es raro en un desarrollador con tan buen nivel técnico como él.",
+    name: "Eduardo Rodríguez",
+    role: "Desarrollador de Software",
   },
 ];

@@ -40,7 +40,7 @@ public/img/                 # assets migrados desde /assets/img del template ori
 pnpm install
 cp .env.example .env.local  # editar con RESEND_API_KEY y CONTACT_TO_EMAIL
 pnpm dev                    # desarrollo
-pnpm build                  # build de producción (genera 23 rutas estáticas)
+pnpm build                  # build de producción (genera 15 rutas estáticas)
 pnpm start                  # servir build
 pnpm lint                   # ESLint
 ```
@@ -58,5 +58,5 @@ pnpm lint                   # ESLint
 ## Notas
 
 - Las plantillas HTML estáticas `portfolio-details.html`, `service-details.html` y `starter-page.html` del template original quedan **fuera de este nuevo proyecto** (se reemplazan por `/portfolio/[slug]` y `/services/[slug]`).
-- El contenido sigue siendo el placeholder del template iPortfolio (Lorem ipsum, "Brandon Johnson", etc.). Reemplazar en `data/*.ts` cuando tengas los datos reales.
+- El contenido del sitio está basado en el perfil real de LinkedIn de Haleym (extraído en `linkedin-profile.md`): About, Resume, Skills, Stats, Portfolio, Services y Testimonials usan datos reales. Los porcentajes de Skills son estimaciones y las imágenes de Portfolio/Testimonials son placeholders del template — reemplazar cuando haya assets propios.
 - El sidebar fijo de Header se muestra en `xl:` (≥1280px). En móvil es un drawer que se activa con el botón toggle.

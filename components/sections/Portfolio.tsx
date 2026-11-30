@@ -21,8 +21,8 @@ export default function Portfolio() {
       <div className="container section-title mx-auto">
         <h2>Portfolio</h2>
         <p>
-          Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex
-          aliquid fuga eum quidem. Sit sint consectetur velit.
+          Proyectos reales en sectores público y privado: migraciones
+          críticas, aplicaciones y portales.
         </p>
       </div>
 

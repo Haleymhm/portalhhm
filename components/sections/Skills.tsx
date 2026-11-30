@@ -16,10 +16,7 @@ export default function SkillsSection() {
     <section id="skills" className="skills section light">
       <div className="container section-title mx-auto">
         <h2>Skills</h2>
-        <p>
-          Necessitatibus eius consequatur ex aliquid fuga eum quidem sint
-          consectetur velit
-        </p>
+        <p>Tecnologías con las que trabajo a diario.</p>
       </div>
 
       <div className="container mx-auto grid gap-8 md:grid-cols-2">

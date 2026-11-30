@@ -8,46 +8,58 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    slug: "lorem-ipsum",
-    title: "Lorem Ipsum",
-    icon: "bi-briefcase",
+    slug: "desarrollo-full-stack",
+    title: "Desarrollo Full Stack",
+    icon: "bi-code-slash",
     description:
-      "Voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident",
+      "Aplicaciones web completas con Next.js, React y React Native en el frontend, y PHP/Laravel/Symfony o Python/Django en el backend.",
+    fullDescription:
+      "Desarrollo de aplicaciones web completas con más de 20 años de experiencia. Frontend moderno (React, Next.js, React Native) y backend sólido (PHP con Laravel y Symfony, Python con Django). Entrego código limpio, mantenible y con buena performance, desde la definición del requerimiento hasta el despliegue.",
   },
   {
-    slug: "dolor-sitema",
-    title: "Dolor Sitema",
-    icon: "bi-card-checklist",
+    slug: "modernizacion-legacy",
+    title: "Modernización de sistemas legacy",
+    icon: "bi-arrow-repeat",
     description:
-      "Minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat tarad limino ata",
+      "Migración y actualización de sistemas antiguos: PHP 5 → 8, Java 5 → 25 con Spring Boot, y modernización de arquitecturas.",
+    fullDescription:
+      "Experiencia real en migraciones críticas: portal e intranet de la CMF de PHP 5.3 a PHP 8.2, backend del SII de Java 5 con Spring 3.0.2 a Java 25 con Spring Boot 4, y sistemas Laravel/Symfony antiguos a versiones actuales. Reduzco la deuda técnica sin frenar la operación.",
   },
   {
-    slug: "sed-ut-perspiciatis",
-    title: "Sed ut perspiciatis",
-    icon: "bi-bar-chart",
+    slug: "arquitectura-codigo-limpio",
+    title: "Arquitectura y código limpio",
+    icon: "bi-diagram-3",
     description:
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur",
+      "Diseño de soluciones escalables y mantenibles, anticipando deuda técnica antes de que ocurra.",
+    fullDescription:
+      "Visión arquitectónica: diseño soluciones escalables y mantenibles (no solo \"que funcionen\"), anticipando deuda técnica antes de que ocurra. Code reviews constructivos, estándares de calidad y buenas prácticas para que el equipo entregue con confianza.",
   },
   {
-    slug: "magni-dolores",
-    title: "Magni Dolores",
-    icon: "bi-binoculars",
+    slug: "ia-aplicada",
+    title: "IA aplicada",
+    icon: "bi-robot",
     description:
-      "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum",
+      "Integración de inteligencia artificial en productos y flujos de trabajo: Prompt Engineering y mejora de procesos con IA.",
+    fullDescription:
+      "Aplico inteligencia artificial a problemas reales de negocio: Prompt Engineering con ChatGPT, mejora de procesos con IA y experiencias prácticas llevando IA a proyectos de desarrollo (incluida la iniciativa \"Mejorar con la IA\" en SOAINT).",
   },
   {
-    slug: "nemo-enim",
-    title: "Nemo Enim",
-    icon: "bi-brightness-high",
+    slug: "optimizacion-bases-datos",
+    title: "Optimización de bases de datos",
+    icon: "bi-database",
     description:
-      "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque",
+      "Diseño, migración y optimización de bases de datos Oracle, PostgreSQL y MySQL.",
+    fullDescription:
+      "Optimización de bases de datos en sectores público y privado: Oracle, PostgreSQL y MySQL. Migraciones de esquemas, mejora de consultas y rendimiento, y diseño de modelos de datos para sistemas transaccionales críticos.",
   },
   {
-    slug: "eiusmod-tempor",
-    title: "Eiusmod Tempor",
-    icon: "bi-calendar4-week",
+    slug: "liderazgo-tecnico",
+    title: "Liderazgo técnico y mentoring",
+    icon: "bi-people",
     description:
-      "Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi",
+      "Dirección de equipos técnicos, code reviews, mentoreo de desarrolladores y metodologías ágiles.",
+    fullDescription:
+      "Liderazgo de equipos multidisciplinarios: code reviews constructivos, desbloqueo ante problemas complejos y mentoreo para elevar el estándar técnico del grupo. Trabajo bajo metodologías ágiles, cerrando la brecha entre negocio y ejecución técnica.",
   },
 ];
 

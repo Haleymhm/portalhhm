@@ -6,10 +6,7 @@ export default function Services() {
     <section id="services" className="services section">
       <div className="container section-title mx-auto">
         <h2>Services</h2>
-        <p>
-          Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex
-          aliquid fuga eum quidem. Sit sint consectetur velit.
-        </p>
+        <p>Cómo puedo aportar valor a tu equipo o proyecto.</p>
       </div>
 
       <div className="container mx-auto grid gap-6 md:grid-cols-2 lg:grid-cols-3">

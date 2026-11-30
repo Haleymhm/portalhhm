@@ -26,30 +26,31 @@ export interface Resume {
 
 export const resume: Resume = {
   intro:
-    "Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.",
+    "20 años de trayectoria en desarrollo de software, liderando el ciclo completo de desarrollo desde la arquitectura hasta el despliegue y mantenimiento.",
   summary: {
-    name: "Brandon Johnson",
+    name: "Haleym Hidalgo Moyetones",
     intro:
-      "Innovative and deadline-driven Graphic Designer with 3+ years of experience designing and developing user-centered digital/print marketing material from initial concept to final, polished deliverable.",
-    bullets: ["Portland par 127,Orlando, FL", "(123) 456-7891", "alice.barkley@example.com"],
+      "AI Engineer y Technical Leader con 20 años de experiencia. Evolucioné de desarrollador Full Stack a referente técnico que cierra la brecha entre las necesidades del negocio y la ejecución técnica, en sectores públicos y privados.",
+    bullets: [
+      "Gran Santiago, Chile",
+      "haleymhm@gmail.com",
+      "linkedin.com/in/haleymhidalgomoyetones",
+    ],
   },
   groups: [
     {
       heading: "Education",
       items: [
         {
-          title: "Master of Fine Arts & Graphic Design",
-          subtitle: "Rochester Institute of Technology, Rochester, NY",
-          period: "2015 - 2016",
-          description:
-            "Qui deserunt veniam. Et sed aliquam labore tempore sed quisquam iusto autem sit. Ea vero voluptatum qui ut dignissimos deleniti nerada porti sand markend",
+          title: "T.S.U. Analista de Sistemas, Informática",
+          subtitle: "Instituto Universitario de Tecnología para la Informatica",
+          period: "1999 – 2022",
         },
         {
-          title: "Bachelor of Fine Arts & Graphic Design",
-          subtitle: "Rochester Institute of Technology, Rochester, NY",
-          period: "2010 - 2014",
-          description:
-            "Quia nobis sequi est occaecati aut. Repudiandae et iusto quae reiciendis et quis Eius vel ratione eius unde vitae rerum voluptates asperiores voluptatem Earum molestiae consequatur neque etlon sader mart dila",
+          title: "Ingeniería en Informática",
+          subtitle:
+            "Universidad Nacional Experimental de los Llanos Occidentales \"Ezequiel Zamora\", Barinas",
+          period: "Venezuela",
         },
       ],
     },
@@ -57,26 +58,91 @@ export const resume: Resume = {
       heading: "Professional Experience",
       items: [
         {
-          title: "Senior graphic design specialist",
-          subtitle: "Experion, New York, NY",
-          period: "2019 - Present",
+          title: "Desarrollador Fullstack",
+          subtitle: "SOAINT · En remoto",
+          period: "abr. 2024 – actualidad",
           bullets: [
-            "Lead in the design, development, and implementation of the graphic, layout, and production communication materials",
-            "Delegate tasks to the 7 members of the design team and provide counsel on all aspects of the project.",
-            "Supervise the assessment of all graphic materials in order to ensure quality and accuracy of the design",
-            "Oversee the efficient use of production project budgets ranging from $2,000 - $25,000",
+            "Migración del Backend \"Registro de Empresas y Sociedades\" del Servicio de Impuestos Internos desde Java 5 (Spring 3.0.2, Axis 1.3, FOP 0.95) a Java 25 con Spring Boot 4 y Spring Data JDBC",
+            "Gestión de Pólizas de Seguros para el Grupo Ollamani México (Next.js, MySQL)",
+            "Control de Incidencias para el Grupo Ollamani México (Next.js, PostgreSQL)",
+            "Gestión de Estacionamientos para el Grupo Ollamani México (Next.js, React Native, MySQL)",
+            "GO-Capturador para Transelec (Django, ReactJS)",
+            "Iniciativas de mejora aplicando IA",
           ],
         },
         {
-          title: "Graphic design specialist",
-          subtitle: "Stepping Stone Advertising, New York, NY",
-          period: "2017 - 2018",
+          title: "Analista programador",
+          subtitle: "SOAINT",
+          period: "nov. 2021 – mar. 2024",
           bullets: [
-            "Developed numerous marketing programs (logos, brochures,infographics, presentations, and advertisements).",
-            "Managed up to 5 projects or tasks at a given time while under pressure",
-            "Recommended and consulted with clients on the most appropriate graphic design",
-            "Created 4+ design presentations and proposals a month for clients and account managers",
+            "Desarrollo del Sistema de Registro de Sesiones del Consejo CMF (PHP 5.6, Oracle, jQuery)",
+            "Migración del portal de CMF de PHP 5.3 a PHP 8.2",
+            "Migración de la Intranet CMF de PHP 5.3 a PHP 8.2",
           ],
+        },
+        {
+          title: "Ingeniero Fullstack",
+          subtitle: "WebClass · Huechuraba, Santiago · Presencial",
+          period: "may. 2020 – oct. 2021",
+          bullets: [
+            "Levantar requerimientos, diseñar, codificar y probar software velando por la calidad y performance de los componentes desarrollados",
+            "Cumplimiento de las normas de desarrollo establecidas",
+          ],
+        },
+        {
+          title: "Desarrollador Senior",
+          subtitle: "Apiux Tecnología · Híbrido",
+          period: "feb. 2020 – jun. 2020",
+          bullets: [
+            "Integración del portal de pagos de la Tesorería General de la República para el Gobierno Digital",
+            "Desarrollo de buscador con ElasticSearch para el portal del Poder Judicial",
+          ],
+        },
+        {
+          title: "Programador web",
+          subtitle: "Newborder Business Center",
+          period: "dic. 2019 – feb. 2020",
+        },
+        {
+          title: "Desarrollador web",
+          subtitle: "Bunttech · Las Condes, Santiago · Presencial",
+          period: "ene. 2019 – nov. 2019",
+          bullets: [
+            "Software de gestión empresarial para la certificación ISO 45001 (Seguridad y Salud en el Trabajo) con Laravel 5.8, jQuery y MySQL",
+          ],
+        },
+        {
+          title: "Administrador de Tecnologías de la Información",
+          subtitle:
+            "Universidad Nacional Experimental de los Llanos Occidentales \"Ezequiel Zamora\", Barinas",
+          period: "ene. 2016 – nov. 2018",
+        },
+        {
+          title: "Coordinador de Sistemas de Información, RRHH",
+          subtitle:
+            "Universidad Nacional Experimental de los Llanos Occidentales \"Ezequiel Zamora\", Barinas",
+          period: "abr. 2016 – feb. 2017",
+          bullets: [
+            "Análisis, diseño y elaboración de aplicaciones para sistematizar los procesos de Recursos Humanos",
+            "Ejecución de pruebas de aplicaciones y administración de la base de datos del Sistema de Gestión Administrativa",
+            "Evaluación de software desarrollado por terceros",
+          ],
+        },
+        {
+          title: "Analista de Sistemas",
+          subtitle:
+            "Universidad Nacional Experimental de los Llanos Occidentales \"Ezequiel Zamora\", Barinas",
+          period: "oct. 2010 – dic. 2015",
+          bullets: [
+            "Desarrollo de aplicaciones con Laravel, Symfony, Composer, jQuery y PHP sobre PostgreSQL y MySQL",
+            "Documentación de proyectos y supervisión del personal a cargo",
+          ],
+        },
+        {
+          title: "Técnico de Recursos Informáticos",
+          subtitle:
+            "Universidad Nacional Experimental de los Llanos Occidentales \"Ezequiel Zamora\", Barinas",
+          period: "oct. 2003 – sept. 2010",
         },
       ],
     },

@@ -12,7 +12,7 @@ export default function Resume() {
         <div className="grid gap-8 md:grid-cols-2">
           <div>
             <h3 className="resume-title text-xl font-bold mt-4 mb-5">
-              Sumary
+              Summary
             </h3>
             <div className="resume-item border-l-2 border-[var(--accent)] pl-4 pb-5">
               <h4 className="text-lg font-bold uppercase">

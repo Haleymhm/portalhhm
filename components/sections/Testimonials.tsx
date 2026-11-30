@@ -11,10 +11,7 @@ export default function Testimonials() {
     <section id="testimonials" className="testimonials section light">
       <div className="container section-title mx-auto">
         <h2>Testimonials</h2>
-        <p>
-          Necessitatibus eius consequatur ex aliquid fuga eum quidem sint
-          consectetur velit
-        </p>
+        <p>Lo que dicen quienes han trabajado conmigo.</p>
       </div>
 
       <div className="container mx-auto">
@@ -39,12 +36,24 @@ export default function Testimonials() {
                   <span>{t.quote}</span>
                   <i className="bi bi-quote quote-icon-right ml-1 text-[var(--accent)]" />
                 </p>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={t.image}
-                  alt={t.name}
-                  className="testimonial-img mx-auto mt-3 h-20 w-20 rounded-full border-4 border-white shadow object-cover"
-                />
+                {t.image ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    className="testimonial-img mx-auto mt-3 h-20 w-20 rounded-full border-4 border-white shadow object-cover"
+                  />
+                ) : (
+                  <div className="testimonial-img mx-auto mt-3 flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-[var(--accent)] text-xl font-bold text-white shadow">
+                    {t.name
+                      .replace(/[.,]/g, "")
+                      .split(/\s+/)
+                      .slice(0, 2)
+                      .map((w) => w[0])
+                      .join("")
+                      .toUpperCase()}
+                  </div>
+                )}
                 <h3 className="mt-3 text-center text-base font-bold">
                   {t.name}
                 </h3>

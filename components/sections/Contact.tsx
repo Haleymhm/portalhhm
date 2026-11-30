@@ -46,18 +46,21 @@ export default function Contact() {
     <section id="contact" className="contact section">
       <div className="container section-title mx-auto">
         <h2>Contact</h2>
-        <p>
-          Necessitatibus eius consequatur ex aliquid fuga eum quidem sint
-          consectetur velit
-        </p>
+        <p>¿Hablamos? Escríbeme para conversar sobre tu proyecto u oportunidad.</p>
       </div>
 
       <div className="container mx-auto grid gap-8 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="info-wrap space-y-4">
-            <InfoItem icon="bi-geo-alt" title="Address" value={profile.contact.address} />
-            <InfoItem icon="bi-telephone" title="Call Us" value={profile.contact.phone} />
-            <InfoItem icon="bi-envelope" title="Email Us" value={profile.contact.email} />
+            {[
+              { icon: "bi-geo-alt", title: "Location", value: profile.contact.address },
+              { icon: "bi-telephone", title: "Call Us", value: profile.contact.phone },
+              { icon: "bi-envelope", title: "Email Us", value: profile.contact.email },
+            ]
+              .filter((i) => i.value)
+              .map((i) => (
+                <InfoItem key={i.title} icon={i.icon} title={i.title} value={i.value} />
+              ))}
           </div>
           <div className="mt-4">
             <iframe
