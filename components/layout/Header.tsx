@@ -59,9 +59,9 @@ export default function Header() {
         href="/"
         className="logo flex items-center justify-center py-4 text-center"
       >
-        <h1 className="sitename text-2xl font-bold tracking-wide">
+        <span className="sitename block text-2xl font-bold tracking-wide">
           {profile.name}
-        </h1>
+        </span>
       </Link>
 
       <div className="social-links my-3 flex justify-center gap-3 text-center">
@@ -121,10 +121,12 @@ function NavLink({
     isActive && !hasChildren ? "text-white bg-white/5" : ""
   }`;
 
+  const resolvedHref = item.href.startsWith("#") ? `/${item.href}` : item.href;
+
   return (
     <li>
-      <a
-        href={item.href}
+      <Link
+        href={resolvedHref}
         onClick={handleClick}
         className={linkClass}
       >
@@ -137,7 +139,7 @@ function NavLink({
             }`}
           />
         )}
-      </a>
+      </Link>
       {hasChildren && childOpen && (
         <ul className="ml-4 mt-1 space-y-1 border-l border-white/10 pl-3">
           {item.children!.map((c) => (

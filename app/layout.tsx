@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Haleym Hidalgo M — Lead Tech, Full stack Developer, Freelancer",
   description:
     "Personal portfolio of Haleym Hidalgo M. UI/UX Designer & Web Developer showcasing resume, projects, services, and contact information.",
-  keywords: ["portfolio", "developer", "full stack", "lead tech", "haleym hildago"],
+  keywords: ["portfolio", "developer", "full stack", "lead tech", "haleym hidalgo"],
   openGraph: {
     title: "Haleym Hidalgo M — Portfolio",
     description: "Lead Tech, Full stack Developer, Freelancer",

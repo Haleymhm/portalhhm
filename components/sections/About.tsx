@@ -9,10 +9,8 @@ export default function About() {
       <div className="container section-title mx-auto">
         <h2>About</h2>
         <p>
-          Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex
-          aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos
-          quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia
-          fugiat sit in iste officiis commodi quidem hic quas.
+          Lead Tech &amp; Full Stack Developer — ayudo a equipos de desarrollo
+          a entregar código limpio y eficiente. Gran Santiago, Chile.
         </p>
       </div>
 
@@ -32,7 +30,21 @@ export default function About() {
           <p className="fst-italic py-3 text-gray-600">
             {profile.bio[0]}
           </p>
-          <div className="grid gap-6 sm:grid-cols-2">
+          <p className="text-gray-700">{profile.bio[1]}</p>
+          <ul className="space-y-2 py-3">
+            {profile.bio.slice(2, 5).map((pillar) => {
+              const [label, ...detail] = pillar.split(":");
+              return (
+                <li key={label} className="text-sm text-gray-700">
+                  <i className="bi bi-check2-circle mr-1 text-[var(--accent)]" />
+                  <strong>{label}:</strong>
+                  {detail.join(":")}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="text-gray-700">{profile.bio[5]}</p>
+          <div className="grid gap-6 py-3 sm:grid-cols-2">
             <ul className="space-y-2">
               {left.map((i) => (
                 <li key={i.label} className="text-sm">
@@ -50,7 +62,6 @@ export default function About() {
               ))}
             </ul>
           </div>
-          <p className="py-3 text-gray-700">{profile.bio[1]}</p>
         </div>
       </div>
     </section>

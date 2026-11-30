@@ -43,12 +43,19 @@ export async function POST(req: NextRequest) {
   }
 
   const { name, email, subject, message } = parsed.data;
+  const escapeHtml = (s: string) =>
+    s
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   const html = `
     <h2>New contact message</h2>
-    <p><strong>From:</strong> ${name} <${email}></p>
-    <p><strong>Subject:</strong> ${subject}</p>
+    <p><strong>From:</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>
+    <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
     <hr />
-    <p style="white-space:pre-line">${message.replace(/</g, "<")}</p>
+    <p style="white-space:pre-line">${escapeHtml(message)}</p>
   `;
 
   try {

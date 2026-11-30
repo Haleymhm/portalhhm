@@ -32,9 +32,9 @@ export default function Hero() {
         className="absolute inset-0 h-full w-full object-cover opacity-30"
       />
       <div className="relative z-10 container mx-auto px-4 py-24">
-        <h2 className="text-4xl font-bold tracking-wide md:text-6xl">
+        <h1 className="text-4xl font-bold tracking-wide md:text-6xl">
           {profile.name}
-        </h2>
+        </h1>
         <p className="mt-3 text-lg md:text-xl">
           I&apos;m{" "}
           <span

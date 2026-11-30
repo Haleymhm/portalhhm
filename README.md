@@ -37,12 +37,12 @@ public/img/                 # assets migrados desde /assets/img del template ori
 ## Comandos
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env.local  # editar con RESEND_API_KEY y CONTACT_TO_EMAIL
-npm run dev                 # desarrollo
-npm run build               # build de producción (genera 23 rutas estáticas)
-npm run start               # servir build
-npm run lint                # ESLint
+pnpm dev                    # desarrollo
+pnpm build                  # build de producción (genera 23 rutas estáticas)
+pnpm start                  # servir build
+pnpm lint                   # ESLint
 ```
 
 ## Variables de entorno
