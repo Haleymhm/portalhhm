@@ -1,4 +1,4 @@
-# portalhhm-next
+# Haleym Hidalgo M
 
 Portafolio personal de **Haleym Hidalgo M** — Refactorizado a **Next.js 16 (App Router)** sobre la base del template iPortfolio de BootstrapMade.
 
