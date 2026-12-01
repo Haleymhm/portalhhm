@@ -7,7 +7,7 @@ export default function About() {
   return (
     <section id="about" className="about section">
       <div className="container section-title mx-auto">
-        <h2>About</h2>
+        <h2>Acerca de mi</h2>
         <p>
           Lead Tech &amp; Full Stack Developer — ayudo a equipos de desarrollo
           a entregar código limpio y eficiente. Gran Santiago, Chile.
