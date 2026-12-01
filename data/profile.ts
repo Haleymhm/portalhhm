@@ -68,7 +68,7 @@ export const profile: Profile = {
     },
     {
       name: "cv",
-      url: "/files/Haleym_Hidalgo-CV.pdf",
+      url: "/files/HaleymHidalgo-ATS-version.pdf",
       icon: "bi-file-pdf",
     },
   ],
