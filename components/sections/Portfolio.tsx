@@ -29,59 +29,67 @@ export default function Portfolio() {
       <div className="container mx-auto">
         <ul className="portfolio-filters mb-8 flex flex-wrap justify-center gap-2">
           {portfolioCategories.map((c) => (
-            <li
-              key={c.id}
-              onClick={() => setFilter(c.id)}
-              className={`cursor-pointer rounded-full px-4 py-1 text-sm font-medium transition-colors ${
-                filter === c.id
-                  ? "bg-[var(--accent)] text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              {c.label}
+            <li key={c.id}>
+              <button
+                type="button"
+                onClick={() => setFilter(c.id)}
+                aria-pressed={filter === c.id}
+                className={`cursor-pointer rounded-full px-4 py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                  filter === c.id
+                    ? "bg-[var(--accent)] text-white"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                {c.label}
+              </button>
             </li>
           ))}
         </ul>
 
-        <div className="row-isotope grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="row-isotope grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p) => (
-            <div
+            <article
               key={p.slug}
-              className="portfolio-item overflow-hidden rounded bg-white shadow transition-transform duration-300 hover:-translate-y-1"
+              className="portfolio-item group flex h-full flex-col overflow-hidden rounded border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <div className="portfolio-content relative">
+              <div className="aspect-[16/9] overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={p.image}
                   alt={p.title}
-                  className="h-56 w-full object-cover"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
-                <div className="portfolio-info absolute inset-0 flex flex-col items-center justify-center bg-black/60 opacity-0 transition-opacity duration-300 hover:opacity-100">
-                  <h4 className="text-lg font-bold text-white">{p.title}</h4>
-                  <p className="px-3 text-center text-sm text-gray-200">
-                    {p.description}
-                  </p>
-                  <div className="mt-2 flex gap-2">
-                    <a
-                      href={p.image}
-                      target="_blank"
-                      rel="noreferrer"
-                      title="Zoom"
-                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent)] text-white"
-                    >
-                      <i className="bi bi-zoom-in" />
-                    </a>
-                    <Link
-                      href={`/portfolio/${p.slug}`}
-                      title="More Details"
-                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent)] text-white"
-                    >
-                      <i className="bi bi-link-45deg" />
-                    </Link>
-                  </div>
+              </div>
+
+              <div className="flex flex-1 flex-col p-6">
+                <span className="mb-2 text-[10px] uppercase tracking-wider text-gray-400">
+                  {portfolioCategories.find((c) => c.id === p.category)?.label}
+                </span>
+                <h3 className="mb-3 text-sm font-bold text-[var(--foreground)]">
+                  {p.title}
+                </h3>
+                <p className="text-xs leading-5 text-gray-500">{p.description}</p>
+
+                <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                  <Link
+                    href={`/portfolio/${p.slug}`}
+                    className="inline-flex min-h-11 items-center justify-center rounded-sm border border-gray-200 bg-white px-3 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] active:bg-gray-50"
+                  >
+                    Visitar
+                  </Link>
+                  <a
+                    href={p.image}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Ampliar imagen de ${p.title}`}
+                    className="inline-flex min-h-11 items-center justify-center rounded-sm border border-gray-200 bg-white px-3 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] active:bg-gray-50"
+                  >
+                    Imagen
+                  </a>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
