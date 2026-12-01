@@ -4,7 +4,7 @@ export default function Resume() {
   return (
     <section id="resume" className="resume section">
       <div className="container section-title mx-auto">
-        <h2>Resume</h2>
+        <h2>Resumen</h2>
         <p>{resume.intro}</p>
       </div>
 
@@ -12,7 +12,7 @@ export default function Resume() {
         <div className="grid gap-8 md:grid-cols-2">
           <div>
             <h3 className="resume-title text-xl font-bold mt-4 mb-5">
-              Summary
+              Educación
             </h3>
             <div className="resume-item border-l-2 border-[var(--accent)] pl-4 pb-5">
               <h4 className="text-lg font-bold uppercase">
@@ -55,7 +55,7 @@ export default function Resume() {
 
           <div>
             <h3 className="resume-title text-xl font-bold mt-4 mb-5">
-              Professional Experience
+              Experiencia Profesional
             </h3>
             {resume.groups
               .filter((g) => g.heading === "Professional Experience")

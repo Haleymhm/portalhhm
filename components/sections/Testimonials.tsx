@@ -10,7 +10,7 @@ export default function Testimonials() {
   return (
     <section id="testimonials" className="testimonials section light">
       <div className="container section-title mx-auto">
-        <h2>Testimonials</h2>
+        <h2>Testimonios</h2>
         <p>Lo que dicen quienes han trabajado conmigo.</p>
       </div>
 

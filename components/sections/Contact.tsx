@@ -45,7 +45,7 @@ export default function Contact() {
   return (
     <section id="contact" className="contact section">
       <div className="container section-title mx-auto">
-        <h2>Contact</h2>
+        <h2>Contacto</h2>
         <p>¿Hablamos? Escríbeme para conversar sobre tu proyecto u oportunidad.</p>
       </div>
 
@@ -169,9 +169,8 @@ function Field({
       <input
         {...input}
         aria-invalid={!!error}
-        className={`w-full rounded border px-3 py-2 text-sm outline-none focus:border-[var(--accent)] ${
-          error ? "border-red-500" : "border-gray-300"
-        }`}
+        className={`w-full rounded border px-3 py-2 text-sm outline-none focus:border-[var(--accent)] ${error ? "border-red-500" : "border-gray-300"
+          }`}
       />
       {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
@@ -191,9 +190,8 @@ function TextAreaField({
       <textarea
         {...input}
         aria-invalid={!!error}
-        className={`w-full rounded border px-3 py-2 text-sm outline-none focus:border-[var(--accent)] ${
-          error ? "border-red-500" : "border-gray-300"
-        }`}
+        className={`w-full rounded border px-3 py-2 text-sm outline-none focus:border-[var(--accent)] ${error ? "border-red-500" : "border-gray-300"
+          }`}
       />
       {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
