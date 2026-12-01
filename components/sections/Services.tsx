@@ -5,7 +5,7 @@ export default function Services() {
   return (
     <section id="services" className="services section">
       <div className="container section-title mx-auto">
-        <h2>Services</h2>
+        <h2>Servicios</h2>
         <p>Cómo puedo aportar valor a tu equipo o proyecto.</p>
       </div>
 

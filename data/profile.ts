@@ -51,16 +51,16 @@ export const profile: Profile = {
       url: "https://www.linkedin.com/in/haleymhidalgomoyetones/",
       icon: "bi-linkedin",
     },
-    {
+    /*{{
       name: "twitter",
       url: "https://x.com/haleymhm",
       icon: "bi-twitter-x",
     },
-    {
+    
       name: "instagram",
       url: "https://www.instagram.com/haleymhidalgom/",
       icon: "bi-instagram",
-    },
+    },*/
     {
       name: "github",
       url: "https://github.com/Haleymhm/",
@@ -69,7 +69,7 @@ export const profile: Profile = {
     {
       name: "cv",
       url: "/files/Haleym_Hidalgo-CV.pdf",
-      icon: "bi-file-pdf",  
+      icon: "bi-file-pdf",
     },
   ],
   info: [
