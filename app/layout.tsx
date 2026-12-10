@@ -72,6 +72,11 @@ export const metadata: Metadata = {
       "Ingeniero de IA | Ingeniero de Software Senior | Líder Técnico · 20 años de experiencia",
     images: [profile.profileImage],
   },
+  alternates: {
+    types: {
+      "application/rss+xml": "/blog/rss.xml",
+    },
+  },
   icons: {
     icon: "/img/favicon.png",
     apple: "/img/apple-touch-icon.png",

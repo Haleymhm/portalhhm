@@ -1,0 +1,108 @@
+---
+title: "Code review que suma: menos ego, más criterio"
+description: "Cómo convertir la revisión de código en una herramienta de calidad y de crecimiento del equipo, sin convertirla en un trámite ni en una batalla."
+date: "2026-12-02"
+tags: ["liderazgo", "code-review", "equipos", "calidad"]
+cover: "/img/blog/code-review-que-suma/cover.svg"
+coverAlt: "Portada del artículo sobre code review y liderazgo técnico"
+draft: false
+---
+
+He hecho revisiones de código durante casi toda mi carrera y he visto el mismo
+patrón repetirse: el equipo que revisa bien entrega mejor software y aprende más
+rápido. El que revisa por obligación acumula deuda, frustración y comentarios que
+nadie lee. La diferencia no está en la herramienta, está en el criterio con el
+que se usa.
+
+## Qué debería resolver una revisión
+
+Una revisión útil responde tres preguntas:
+
+1. ¿El cambio hace lo que dice que hace?
+2. ¿Es seguro y mantenible en el contexto del sistema?
+3. ¿Deja el código mejor de como estaba?
+
+Todo lo demás —estilo, formato, nombres— debería estar automatizado. Si el
+equipo discute sangrías en cada pull request, el problema no es el código: es que
+falta un linter.
+
+## El comentario que no ayuda
+
+Compara estos dos comentarios:
+
+- "Esto está mal."
+- "Si `order` viene vacío, `items[0]` lanza una excepción. ¿Podemos validar antes de entrar al bucle?"
+
+El segundo explica el problema, el impacto y una salida. El primero obliga a
+adivinar. La regla que uso es simple: **cada comentario debe dejar al autor en
+mejor posición que antes de leerlo**.
+
+## Separa lo obligatorio de lo opinable
+
+No todos los comentarios tienen el mismo peso. Para evitar discusiones eternas,
+marco cada observación:
+
+- **Bloqueante**: hay un bug, un riesgo de seguridad o una ruptura de contrato.
+- **Sugerencia**: una mejora que no impide el merge.
+- **Pregunta**: no entendí algo y necesito contexto.
+- **Nit**: detalle menor, opcional.
+
+Cuando el autor sabe qué debe resolver y qué puede ignorar, la revisión deja de
+ser una negociación y se convierte en una lista de trabajo.
+
+## Revisar el cambio, no a la persona
+
+Un pull request es una propuesta, no un examen. Ese cambio de marco cambia la
+conversación. En lugar de "hiciste esto mal", hablamos de "este caso no está
+cubierto". En lugar de reescribir el código del autor, pedimos que lo reescriba
+con una pista.
+
+También ayuda revisar pronto. Un pull request que pasa tres días abierto pierde
+contexto y gana conflictos. Si no puedo revisarlo con atención, lo digo en vez de
+aprobar por cansancio.
+
+## Tamaño del cambio
+
+Los pull requests grandes son el enemigo silencioso de la calidad. Cuando un
+cambio toca veinte archivos, la revisión se vuelve superficial y los bugs se
+esconden entre el ruido. Prefiero cambios pequeños, con una intención clara y,
+si es posible, con pruebas que demuestren el comportamiento.
+
+```ts
+// Un cambio pequeño y verificable se revisa en minutos.
+export function normalizeEmail(input: string) {
+  return input.trim().toLowerCase();
+}
+```
+
+## La revisión como mentoría
+
+La revisión es una de las pocas instancias donde el conocimiento del sistema se
+transfiere de forma natural. Un comentario bien escrito enseña más que una
+reunión. Por eso dedico tiempo a explicar el "por qué" de las decisiones, no sólo
+el "qué" cambiar.
+
+Con el tiempo, el equipo empieza a hacer las mismas preguntas antes de abrir el
+pull request. Ese es el verdadero indicador de que la revisión funciona: los
+errores llegan cada vez menos lejos.
+
+## Un checklist realista
+
+Antes de aprobar, reviso:
+
+- ¿Hay pruebas para el comportamiento nuevo?
+- ¿Los errores se manejan y se registran con contexto?
+- ¿Las consultas nuevas tienen índices y límites?
+- ¿El cambio expone datos sensibles o permisos de más?
+- ¿La documentación quedó actualizada?
+- ¿El cambio se puede revertir sin drama?
+
+No es una lista para llenar por llenar. Es una red para no olvidar lo que duele
+cuando falla.
+
+## Conclusión
+
+Una buena revisión no busca demostrar quién sabe más. Busca que el sistema sea
+más seguro y que la persona que escribió el código aprenda algo. Menos ego, más
+criterio: esa es la diferencia entre una revisión que suma y una que sólo
+obstaculiza.

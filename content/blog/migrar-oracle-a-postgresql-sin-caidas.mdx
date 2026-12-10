@@ -1,0 +1,126 @@
+---
+title: "Migrar Oracle a PostgreSQL sin caídas: lo que aprendí"
+description: "Estrategia, ventanas de mantenimiento y rollback en una migración crítica de Oracle a PostgreSQL con usuarios conectados las 24 horas."
+date: "2026-11-25"
+tags: ["postgresql", "oracle", "migraciones", "arquitectura"]
+cover: "/img/blog/migrar-oracle-a-postgresql-sin-caidas/cover.svg"
+coverAlt: "Portada del artículo sobre la migración de Oracle a PostgreSQL"
+draft: false
+---
+
+Cambiar el motor de base de datos de una plataforma en producción no es un
+ejercicio de sintaxis. Es un proyecto de riesgo controlado donde el código es la
+parte sencilla y la operación es la parte difícil. En este artículo resumo la
+estrategia que usé para mover una plataforma con años de historia desde Oracle a
+PostgreSQL, sin cortes para los usuarios y con un plan de vuelta atrás real.
+
+## El punto de partida
+
+La plataforma tenía tres características que definían el riesgo:
+
+- Consultas escritas durante una década, muchas sin documentación.
+- Procesos batch que corrían toda la noche y alimentaban reportes del día
+  siguiente.
+- Usuarios en varias zonas horarias, así que no existía una ventana "muerta".
+
+La decisión de migrar ya estaba tomada por costos de licenciamiento y por la
+dificultad de encontrar perfiles Oracle. El trabajo era hacerlo sin romper el
+negocio.
+
+## Inventario antes que código
+
+Antes de tocar una sola consulta levantamos un inventario de tres capas:
+
+1. **Objetos**: tablas, vistas, secuencias, triggers, funciones y paquetes.
+2. **Consultas**: las que ejecuta la aplicación, las de reportes y las que nadie
+   sabía que existían.
+3. **Dependencias ocultas**: jobs del scheduler, enlaces entre esquemas y
+   exportaciones a archivos.
+
+El inventario dejó dos sorpresas: un paquete PL/SQL que calculaba comisiones y
+que sólo se ejecutaba una vez al mes, y una vista materializada que en realidad
+era una tabla actualizada por un trigger. Ninguna de las dos aparecía en la
+documentación.
+
+> Si no puedes enumerar lo que migras, no puedes afirmar que terminaste.
+
+## Diferencias que sí importan
+
+La mayoría de las diferencias de sintaxis se resuelven con búsqueda y reemplazo.
+Las que duelen son las semánticas:
+
+| Tema | Oracle | PostgreSQL |
+| --- | --- | --- |
+| Cadenas vacías | `NULL` y `''` se confunden | Son valores distintos |
+| Números | `NUMBER` con precisión flexible | `numeric`, `integer`, `bigint` explícitos |
+| Fechas | `DATE` incluye hora | `date` y `timestamptz` separados |
+| Identificadores | Mayúsculas por defecto | Minúsculas salvo comillas |
+| Secuencias | `NEXTVAL` en `SELECT` | `nextval()` y columnas `identity` |
+
+El caso de las cadenas vacías fue el más peligroso: una validación que en Oracle
+funcionaba porque `''` era `NULL` empezó a aceptar registros vacíos en
+PostgreSQL. Lo detectamos con pruebas de integración, no en producción.
+
+## La migración en cuatro fases
+
+### 1. Doble escritura
+
+La aplicación escribía en Oracle y, mediante un proceso de sincronización,
+replicaba los cambios en PostgreSQL. Así validamos el esquema nuevo con tráfico
+real sin arriesgar los datos originales.
+
+```sql
+-- Verificación de consistencia por tabla
+select
+  'clientes' as tabla,
+  (select count(*) from oracle.clientes) as origen,
+  (select count(*) from postgres.clientes) as destino;
+```
+
+### 2. Lectura en paralelo
+
+Durante dos semanas comparamos resultados de consultas críticas en ambos
+motores. Cualquier diferencia se registraba y se corregía antes de avanzar.
+
+### 3. Corte por dominio
+
+En lugar de un único "big bang", migramos por dominio funcional: primero
+catálogos, luego facturación, después reportes. Cada dominio tenía su propio
+interruptor de configuración y su propio rollback.
+
+### 4. Limpieza
+
+Con todos los dominios en PostgreSQL apagamos la doble escritura, archivamos el
+esquema Oracle y eliminamos el código muerto. Esa fase es la que más tiempo
+ahorra a futuro: dejar ambos motores vivos "por si acaso" termina costando más
+que la migración.
+
+## El rollback no es opcional
+
+Cada fase necesitaba una forma de volver atrás en minutos, no en horas. Eso
+implicó:
+
+- Mantener Oracle con los datos sincronizados hasta el corte definitivo.
+- Versionar los scripts de esquema y sus reversos.
+- Ensayar el rollback en un entorno con copia de producción.
+- Definir quién decide la vuelta atrás y con qué criterio.
+
+El rollback se ensayó tres veces. Nunca se usó en producción, pero el equipo
+trabajó con otra calma porque sabía que existía.
+
+## Lo que haría distinto
+
+Automatizaría antes la comparación de resultados entre motores. La primera
+versión de esas pruebas era manual y consumía días; cuando la convertimos en un
+script repetible, encontramos diferencias que se nos habían escapado.
+
+También documentaría el inventario desde el primer día. La documentación llegó
+tarde y se convirtió en una tarea urgente en medio de la migración.
+
+## Conclusión
+
+Una migración de motor se gana en la operación: inventario, fases pequeñas,
+verificación constante y un rollback probado. La sintaxis se aprende; la
+confianza se construye con evidencia. Si estás planeando una migración similar y
+quieres contrastar el enfoque, puedes [escribirme desde la sección de
+contacto](/#contact).

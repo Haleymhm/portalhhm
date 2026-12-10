@@ -1,0 +1,137 @@
+---
+title: "Arquitectura limpia en Laravel: capas sin ceremonia"
+description: "Una forma práctica de separar dominio, casos de uso e infraestructura en Laravel sin llenar el proyecto de carpetas y clases innecesarias."
+date: "2026-12-08"
+tags: ["laravel", "php", "arquitectura", "testing"]
+cover: "/img/blog/arquitectura-limpia-en-laravel/cover.svg"
+coverAlt: "Portada del artículo sobre arquitectura limpia en Laravel"
+draft: false
+---
+
+Laravel invita a escribir rápido: controlador, modelo, vista. Para un CRUD
+pequeño eso es una ventaja. El problema aparece cuando la lógica de negocio crece
+y termina repartida entre controladores, eventos, jobs y modelos que saben
+demasiado. La arquitectura limpia no consiste en copiar carpetas de un libro;
+consiste en proteger las reglas del negocio del resto del sistema.
+
+## El síntoma
+
+Estos son los olores que suelo encontrar:
+
+- Controladores de más de 300 líneas con validación, reglas y llamadas externas.
+- Modelos Eloquent con métodos que consultan APIs o envían correos.
+- Lógica duplicada entre el panel web y el comando de consola.
+- Pruebas que necesitan base de datos para validar una regla de negocio simple.
+
+Cuando aparecen juntos, el costo de cambiar una regla se multiplica.
+
+## Tres capas que bastan
+
+No necesito una docena de carpetas. Con tres capas bien definidas se resuelve la
+mayoría de los casos:
+
+- **Dominio**: entidades y reglas que no dependen de Laravel.
+- **Aplicación**: casos de uso que orquestan el dominio.
+- **Infraestructura**: Eloquent, HTTP, colas, correo y servicios externos.
+
+La regla de dependencia es simple: el dominio no conoce a nadie; los casos de uso
+conocen el dominio; la infraestructura conoce a todos.
+
+## Un ejemplo concreto
+
+Imagina una regla: un usuario no puede reservar más de dos turnos el mismo día.
+La forma rápida es ponerla en el controlador. La forma mantenible es una entidad
+y un caso de uso:
+
+```php
+final class Reserva
+{
+    public function __construct(
+        private readonly UsuarioId $usuario,
+        private readonly DateTimeImmutable $fecha,
+        private readonly int $reservasDelDia,
+    ) {
+    }
+
+    public function puedeReservar(): bool
+    {
+        return $this->reservasDelDia < 2;
+    }
+}
+```
+
+El caso de uso recupera los datos, construye la entidad y decide:
+
+```php
+final class CrearReserva
+{
+    public function __construct(
+        private readonly ReservaRepository $reservas,
+    ) {
+    }
+
+    public function ejecutar(UsuarioId $usuario, DateTimeImmutable $fecha): ReservaId
+    {
+        $reserva = new Reserva(
+            $usuario,
+            $fecha,
+            $this->reservas->contarDelDia($usuario, $fecha),
+        );
+
+        if (! $reserva->puedeReservar()) {
+            throw new LimiteDeReservasExcedido();
+        }
+
+        return $this->reservas->guardar($reserva);
+    }
+}
+```
+
+El controlador sólo traduce HTTP a una llamada del caso de uso. El repositorio es
+una interfaz; su implementación con Eloquent vive en infraestructura.
+
+## Dónde queda Eloquent
+
+Eloquent es una excelente herramienta de persistencia, no el centro del diseño.
+Lo uso en infraestructura, detrás de repositorios, cuando la lógica es compleja.
+En CRUDs simples, usarlo directamente en el controlador es perfectamente válido.
+La arquitectura debe pagar su costo.
+
+> La pregunta no es "¿dónde va esto?", sino "¿qué se rompe si esto cambia?".
+> La respuesta define la frontera.
+
+## Pruebas que sí dan confianza
+
+Con esta separación, las reglas del dominio se prueban sin base de datos ni HTTP:
+
+```php
+it('rechaza una tercera reserva el mismo día', function () {
+    $reserva = new Reserva(new UsuarioId(1), new DateTimeImmutable('2026-12-08'), 2);
+
+    expect($reserva->puedeReservar())->toBeFalse();
+});
+```
+
+Los casos de uso se prueban con repositorios en memoria. La base de datos queda
+para pruebas de integración, más lentas y menos frecuentes. Así la pirámide de
+pruebas se sostiene sola.
+
+## Errores que evitar
+
+- Crear una capa nueva para cada concepto sin necesidad.
+- Usar DTOs y mapeos manuales en todos lados; a veces un array tipado es
+  suficiente.
+- Abstraer servicios externos antes de tener un segundo proveedor o una razón
+  concreta.
+- Confundir "arquitectura limpia" con "todo debe ser una interfaz".
+
+La arquitectura es una herramienta para reducir el costo del cambio, no un
+ejercicio de estilo. Si una capa no reduce ese costo, sobra.
+
+## Conclusión
+
+En Laravel se puede escribir código mantenible sin abandonar la productividad del
+framework. La clave es proteger las reglas del negocio, mantener las dependencias
+en una sola dirección y elegir dónde aplicar estructura según el riesgo real. Si
+estás ordenando un proyecto heredado y quieres conversar sobre el enfoque,
+[escríbeme](/#contact).

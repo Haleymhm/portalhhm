@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
 import { navigation } from "@/data/navigation";
@@ -9,8 +10,11 @@ import { navigation } from "@/data/navigation";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("#hero");
+  const pathname = usePathname();
 
   useEffect(() => {
+    if (pathname !== "/") return;
+
     const ids = navigation
       .map((n) => n.href)
       .filter((h) => h.startsWith("#") && h !== "#");
@@ -29,7 +33,7 @@ export default function Header() {
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   // Cierra con Escape y bloquea el scroll de fondo mientras el drawer está abierto.
   useEffect(() => {
@@ -134,6 +138,7 @@ export default function Header() {
                 key={item.label}
                 item={item}
                 active={active}
+                pathname={pathname}
                 onSelect={() => setOpen(false)}
               />
             ))}
@@ -147,14 +152,19 @@ export default function Header() {
 function NavLink({
   item,
   active,
+  pathname,
   onSelect,
 }: {
   item: import("@/data/navigation").NavItem;
   active: string;
+  pathname: string;
   onSelect: () => void;
 }) {
   const [childOpen, setChildOpen] = useState(false);
-  const isActive = active === item.href && item.href !== "#";
+  const isHashLink = item.href.startsWith("#");
+  const isActive = isHashLink
+    ? pathname === "/" && active === item.href && item.href !== "#"
+    : pathname === item.href || pathname.startsWith(`${item.href}/`);
   const hasChildren = !!item.children?.length;
 
   const handleClick = (e: React.MouseEvent) => {
