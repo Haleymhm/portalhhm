@@ -6,12 +6,12 @@ export default function About() {
   const right = profile.info.slice(4);
 
   return (
-    <section id="about" className="about section">
+    <section id="about" className="section">
       <div className="container section-title mx-auto">
         <h2>Acerca de mí</h2>
         <p>
-          Lead Tech &amp; Full Stack Developer — ayudo a equipos de desarrollo
-          a entregar código limpio y eficiente. Gran Santiago, Chile.
+          Líder Técnico y Desarrollador Full Stack — ayudo a equipos de
+          desarrollo a entregar código limpio y eficiente. Gran Santiago, Chile.
         </p>
       </div>
 
@@ -28,7 +28,7 @@ export default function About() {
         </div>
         <div className="md:col-span-8">
           <h2 className="text-2xl font-bold uppercase">{profile.title}</h2>
-          <p className="fst-italic py-3 text-gray-600">
+          <p className="py-3 text-gray-600 italic">
             {profile.bio[0]}
           </p>
           <p className="text-gray-700">{profile.bio[1]}</p>
@@ -37,7 +37,7 @@ export default function About() {
               const [label, ...detail] = pillar.split(":");
               return (
                 <li key={label} className="text-sm text-gray-700">
-                  <i className="bi bi-check2-circle mr-1 text-[var(--accent)]" />
+                  <i className="bi bi-check2-circle mr-1 text-[var(--accent)]" aria-hidden="true" />
                   <strong>{label}:</strong>
                   {detail.join(":")}
                 </li>
@@ -49,7 +49,7 @@ export default function About() {
             <ul className="space-y-2">
               {left.map((i) => (
                 <li key={i.label} className="text-sm">
-                  <i className={`bi ${i.icon} mr-1 text-[var(--accent)]`} />
+                  <i className={`bi ${i.icon} mr-1 text-[var(--accent)]`} aria-hidden="true" />
                   <strong>{i.label}:</strong> <span>{i.value}</span>
                 </li>
               ))}
@@ -57,11 +57,21 @@ export default function About() {
             <ul className="space-y-2">
               {right.map((i) => (
                 <li key={i.label} className="text-sm">
-                  <i className={`bi ${i.icon} mr-1 text-[var(--accent)]`} />
+                  <i className={`bi ${i.icon} mr-1 text-[var(--accent)]`} aria-hidden="true" />
                   <strong>{i.label}:</strong> <span>{i.value}</span>
                 </li>
               ))}
             </ul>
+          </div>
+          <div className="mt-4">
+            <a
+              href={profile.cvUrl}
+              download
+              className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-[var(--accent)] px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              <i className="bi bi-download" aria-hidden="true" />
+              Descargar CV
+            </a>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import Typed from "typed.js";
 import { profile } from "@/data/profile";
@@ -23,7 +24,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="hero section dark relative flex min-h-[100vh] items-end justify-start bg-sidebar text-white"
+      className="section dark relative flex min-h-[100vh] items-end justify-start bg-sidebar text-white"
     >
       <Image
         src={profile.heroBackground}
@@ -34,17 +35,35 @@ export default function Hero() {
         sizes="100vw"
         className="object-cover opacity-30"
       />
-      <div className="relative z-10 container mx-auto px-4 py-24">
+      <div className="container relative z-10 mx-auto px-4 py-24">
         <h1 className="text-4xl font-bold tracking-wide md:text-6xl">
           {profile.name}
         </h1>
         <p className="mt-3 text-lg md:text-xl">
-          I&apos;m{" "}
+          Soy{" "}
           <span
             ref={ref}
-            className="typed text-[var(--accent)] font-semibold"
+            className="font-semibold text-[var(--accent)]"
           />
         </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href={profile.cvUrl}
+            download
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-[var(--accent)] px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            <i className="bi bi-download" aria-hidden="true" />
+            Descargar CV
+          </a>
+          <Link
+            href="/#contact"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/30 px-5 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
+          >
+            <i className="bi bi-envelope" aria-hidden="true" />
+            Contactar
+          </Link>
+        </div>
       </div>
     </section>
   );

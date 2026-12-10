@@ -7,6 +7,7 @@ Portafolio personal de **Haleym Hidalgo M** — Refactorizado a **Next.js 16 (Ap
 - Next.js 16 (App Router, Server Components, Route Handlers)
 - React 19, TypeScript
 - Tailwind CSS v4 + `bootstrap-icons` (mantiene la cosmética del template original)
+- Raleway self-hosted con `next/font/local` (`app/fonts/`): el build no depende de Google Fonts
 - Framer Motion (`useInView`, `motion`) para animaciones de entrada y barras de skills
 - `swiper/react` para el carrusel de testimonios
 - `react-countup` para contadores animados

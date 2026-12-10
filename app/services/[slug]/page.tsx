@@ -14,9 +14,9 @@ export function generateMetadata({
 }): Promise<Metadata> {
   return params.then(({ slug }) => {
     const service = getServiceBySlug(slug);
-    if (!service) return { title: "Service not found" };
+    if (!service) return { title: "Servicio no encontrado" };
     return {
-      title: `${service.title} — Services`,
+      title: `${service.title} — Servicios`,
       description: service.description,
       alternates: { canonical: `/services/${service.slug}` },
       openGraph: {
@@ -46,12 +46,12 @@ export default async function ServiceDetailPage({
           href="/#services"
           className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] hover:underline"
         >
-          <i className="bi bi-arrow-left" /> Volver a servicios
+          <i className="bi bi-arrow-left" aria-hidden="true" /> Volver a servicios
         </Link>
 
         <div className="mt-6 flex items-start gap-4">
           <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded bg-[var(--accent)]/10 text-[var(--accent)]">
-            <i className={`bi ${service.icon} text-3xl`} />
+            <i className={`bi ${service.icon} text-3xl`} aria-hidden="true" />
           </div>
           <h1 className="text-3xl font-bold md:text-4xl">{service.title}</h1>
         </div>

@@ -19,9 +19,9 @@ export function generateMetadata({
 }): Promise<Metadata> {
   return params.then(({ slug }) => {
     const project = getProjectBySlug(slug);
-    if (!project) return { title: "Project not found" };
+    if (!project) return { title: "Proyecto no encontrado" };
     return {
-      title: `${project.title} — Portfolio`,
+      title: `${project.title} — Portafolio`,
       description: project.description,
       alternates: { canonical: `/portfolio/${project.slug}` },
       openGraph: {
@@ -73,7 +73,7 @@ export default async function PortfolioDetailPage({
           href="/#portfolio"
           className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] hover:underline"
         >
-          <i className="bi bi-arrow-left" /> Volver al portafolio
+          <i className="bi bi-arrow-left" aria-hidden="true" /> Volver al portafolio
         </Link>
 
         <span className="mt-6 block text-xs uppercase tracking-wider text-[var(--accent)]">

@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
   if (isRateLimited(ip)) {
     return NextResponse.json(
-      { error: "Too many requests. Please try again later." },
+      { error: "Demasiadas solicitudes. Inténtalo de nuevo más tarde." },
       {
         status: 429,
         headers: {
@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
 
   const contentLength = Number(req.headers.get("content-length") ?? 0);
   if (contentLength > MAX_BODY_BYTES) {
-    return NextResponse.json({ error: "Payload too large" }, { status: 413 });
+    return NextResponse.json({ error: "La solicitud es demasiado grande" }, { status: 413 });
   }
 
   let payload: unknown;
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
     payload = await req.json();
   } catch {
     return NextResponse.json(
-      { error: "Invalid JSON body" },
+      { error: "Cuerpo JSON inválido" },
       { status: 400 },
     );
   }
@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json(
       {
-        error: "Validation failed",
+        error: "Error de validación",
         issues: parsed.error.flatten().fieldErrors,
       },
       { status: 422 },
@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, devMode: true });
     }
     return NextResponse.json(
-      { error: "Email service is not configured" },
+      { error: "El servicio de correo no está configurado" },
       { status: 503 },
     );
   }
@@ -116,9 +116,9 @@ export async function POST(req: NextRequest) {
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
   const html = `
-    <h2>New contact message</h2>
-    <p><strong>From:</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>
-    <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
+    <h2>Nuevo mensaje de contacto</h2>
+    <p><strong>De:</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>
+    <p><strong>Asunto:</strong> ${escapeHtml(subject)}</p>
     <hr />
     <p style="white-space:pre-line">${escapeHtml(message)}</p>
   `;
@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("[contact] resend error", err);
     return NextResponse.json(
-      { error: "Failed to send email" },
+      { error: "No se pudo enviar el correo" },
       { status: 502 },
     );
   }

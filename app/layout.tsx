@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Raleway } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollTop from "@/components/layout/ScrollTop";
@@ -8,25 +8,38 @@ import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const raleway = Raleway({
-  subsets: ["latin"],
+// Raleway variable (normal + itálica) servida en local: el build no depende de
+// fonts.googleapis.com y funciona sin red.
+const raleway = localFont({
+  src: [
+    {
+      path: "./fonts/raleway-latin-var.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/raleway-latin-italic-var.woff2",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
   display: "swap",
   variable: "--font-raleway",
 });
 
 const description =
-  "Portafolio de Haleym Hidalgo Moyetones — AI Engineer y Technical Leader con 20 años de experiencia en desarrollo full stack, migraciones de sistemas legacy y arquitectura de software.";
+  "Portafolio de Haleym Hidalgo Moyetones — Ingeniero de IA y Líder Técnico con 20 años de experiencia en desarrollo full stack, migraciones de sistemas legacy y arquitectura de software.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Haleym Hidalgo Moyetones — AI Engineer | Software Engineer Senior | Technical Leader",
+  title:
+    "Haleym Hidalgo Moyetones — Ingeniero de IA | Ingeniero de Software Senior | Líder Técnico",
   description,
   keywords: [
-    "portfolio",
-    "developer",
-    "full stack",
-    "AI engineer",
-    "technical leader",
+    "portafolio",
+    "desarrollador full stack",
+    "ingeniero de ia",
+    "líder técnico",
     "haleym hidalgo moyetones",
     "php",
     "react",
@@ -36,12 +49,12 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   openGraph: {
-    title: "Haleym Hidalgo Moyetones — Portfolio",
+    title: "Haleym Hidalgo Moyetones — Portafolio",
     description:
-      "AI Engineer | Software Engineer Senior | Technical Leader · 20 años de experiencia",
+      "Ingeniero de IA | Ingeniero de Software Senior | Líder Técnico · 20 años de experiencia",
     type: "website",
     url: siteUrl,
-    siteName: `${profile.name} — Portfolio`,
+    siteName: `${profile.name} — Portafolio`,
     locale: "es_CL",
     images: [
       {
@@ -54,9 +67,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Haleym Hidalgo Moyetones — Portfolio",
+    title: "Haleym Hidalgo Moyetones — Portafolio",
     description:
-      "AI Engineer | Software Engineer Senior | Technical Leader · 20 años de experiencia",
+      "Ingeniero de IA | Ingeniero de Software Senior | Líder Técnico · 20 años de experiencia",
     images: [profile.profileImage],
   },
   icons: {
@@ -69,7 +82,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  jobTitle: "AI Engineer | Software Engineer Senior | Technical Leader",
+  jobTitle: "Ingeniero de IA | Ingeniero de Software Senior | Líder Técnico",
   description,
   url: siteUrl,
   image: `${siteUrl}${profile.profileImage}`,
@@ -114,7 +127,7 @@ export default function RootLayout({
         />
         <Preloader />
         <Header />
-        <main className="main xl:ml-[300px]">{children}</main>
+        <main className="xl:ml-[300px]">{children}</main>
         <Footer />
         <ScrollTop />
       </body>

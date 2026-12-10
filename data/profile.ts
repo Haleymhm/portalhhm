@@ -19,6 +19,7 @@ export interface Profile {
   bio: string[];
   profileImage: string;
   heroBackground: string;
+  cvUrl: string;
   social: SocialLink[];
   info: InfoItem[];
   contact: {
@@ -31,9 +32,13 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Haleym Hidalgo Moyetones",
-  tagline: "AI Engineer | Software Engineer Senior | Technical Leader",
-  typedRoles: ["AI Engineer", "Software Engineer Senior", "Technical Leader"],
-  title: "AI Engineer | Software Engineer Senior | Desarrollador Technical Leader.",
+  tagline: "Ingeniero de IA | Ingeniero de Software Senior | Líder Técnico",
+  typedRoles: [
+    "Ingeniero de IA",
+    "Ingeniero de Software Senior",
+    "Líder Técnico",
+  ],
+  title: "Ingeniero de IA | Ingeniero de Software Senior | Líder Técnico.",
   city: "Gran Santiago, Chile",
   bio: [
     "Lidero el ciclo completo de desarrollo, desde la definición de la arquitectura hasta el despliegue y mantenimiento.",
@@ -45,38 +50,29 @@ export const profile: Profile = {
   ],
   profileImage: "/img/my-profile-img.jpg",
   heroBackground: "/img/hero-bg.jpg",
+  cvUrl: "/files/HaleymHidalgo-ATS-version.pdf",
   social: [
     {
-      name: "linkedin",
+      name: "LinkedIn",
       url: "https://www.linkedin.com/in/haleymhidalgomoyetones/",
       icon: "bi-linkedin",
     },
-    /*{{
-      name: "twitter",
-      url: "https://x.com/haleymhm",
-      icon: "bi-twitter-x",
-    },
-    
-      name: "instagram",
-      url: "https://www.instagram.com/haleymhidalgom/",
-      icon: "bi-instagram",
-    },*/
     {
-      name: "github",
+      name: "GitHub",
       url: "https://github.com/Haleymhm/",
       icon: "bi-github",
     },
     {
-      name: "cv",
+      name: "Currículum (PDF)",
       url: "/files/HaleymHidalgo-ATS-version.pdf",
       icon: "bi-file-pdf",
     },
   ],
   info: [
     { label: "Ubicación", value: "Gran Santiago, Chile", icon: "bi-geo-alt" },
-    { label: "Puesto", value: "Desarrollador Fullstack en SOAINT", icon: "bi-briefcase" },
+    { label: "Puesto", value: "Desarrollador Full Stack en SOAINT", icon: "bi-briefcase" },
     { label: "Experiencia", value: "20 años en desarrollo de software", icon: "bi-clock-history" },
-    { label: "Disponibilidad", value: "Open to work — presencial, híbrido o remoto", icon: "bi-check-circle" },
+    { label: "Disponibilidad", value: "Abierto a oportunidades — presencial, híbrido o remoto", icon: "bi-check-circle" },
     { label: "Email", value: "haleymhm@gmail.com", icon: "bi-envelope" },
     { label: "Educación", value: "Ingeniería en Informática, UNELLEZ", icon: "bi-mortarboard" },
     { label: "Backend", value: "PHP · Laravel · Symfony · Python · Django", icon: "bi-server" },
