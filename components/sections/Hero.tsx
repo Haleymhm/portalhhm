@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import Typed from "typed.js";
 import { profile } from "@/data/profile";
@@ -24,12 +25,14 @@ export default function Hero() {
       id="hero"
       className="hero section dark relative flex min-h-[100vh] items-end justify-start bg-sidebar text-white"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={profile.heroBackground}
         alt=""
         aria-hidden
-        className="absolute inset-0 h-full w-full object-cover opacity-30"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover opacity-30"
       />
       <div className="relative z-10 container mx-auto px-4 py-24">
         <h1 className="text-4xl font-bold tracking-wide md:text-6xl">

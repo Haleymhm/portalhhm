@@ -17,6 +17,12 @@ export function generateMetadata({
     return {
       title: `${service.title} — Services`,
       description: service.description,
+      alternates: { canonical: `/services/${service.slug}` },
+      openGraph: {
+        title: service.title,
+        description: service.description,
+        url: `/services/${service.slug}`,
+      },
     };
   });
 }

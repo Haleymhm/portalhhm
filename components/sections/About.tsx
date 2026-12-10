@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { profile } from "@/data/profile";
 
 export default function About() {
@@ -7,7 +8,7 @@ export default function About() {
   return (
     <section id="about" className="about section">
       <div className="container section-title mx-auto">
-        <h2>Acerca de mi</h2>
+        <h2>Acerca de mí</h2>
         <p>
           Lead Tech &amp; Full Stack Developer — ayudo a equipos de desarrollo
           a entregar código limpio y eficiente. Gran Santiago, Chile.
@@ -16,13 +17,13 @@ export default function About() {
 
       <div className="container mx-auto grid gap-8 md:grid-cols-12">
         <div className="md:col-span-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={profile.profileImage}
             alt={profile.name}
-            className="w-full rounded shadow"
             width={400}
             height={400}
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="h-auto w-full rounded shadow"
           />
         </div>
         <div className="md:col-span-8">

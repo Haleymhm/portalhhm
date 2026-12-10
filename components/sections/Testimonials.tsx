@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -24,7 +25,7 @@ export default function Testimonials() {
           slidesPerView={1}
           breakpoints={{
             320: { slidesPerView: 1, spaceBetween: 30 },
-            1200: { slidesPerView: 3, spaceBetween: 1 },
+            1200: { slidesPerView: 3, spaceBetween: 30 },
           }}
           modules={[Autoplay, Pagination]}
         >
@@ -37,10 +38,12 @@ export default function Testimonials() {
                   <i className="bi bi-quote quote-icon-right ml-1 text-[var(--accent)]" />
                 </p>
                 {t.image ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
+                  <Image
                     src={t.image}
                     alt={t.name}
+                    width={80}
+                    height={80}
+                    sizes="80px"
                     className="testimonial-img mx-auto mt-3 h-20 w-20 rounded-full border-4 border-white shadow object-cover"
                   />
                 ) : (
