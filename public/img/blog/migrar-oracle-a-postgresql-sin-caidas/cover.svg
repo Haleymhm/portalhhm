@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Portada del artículo sobre la migración de Oracle a PostgreSQL">
+  <title>Migrar Oracle a PostgreSQL sin caídas</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040b14" />
+      <stop offset="60%" stop-color="#07192b" />
+      <stop offset="100%" stop-color="#0b2c45" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#149ddd" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#149ddd" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <circle cx="1010" cy="110" r="300" fill="url(#glow)" />
+  <rect x="80" y="88" width="56" height="6" fill="#149ddd" />
+  <text x="80" y="150" font-family="Raleway, Segoe UI, system-ui, sans-serif" font-size="20" letter-spacing="5" fill="#149ddd">BLOG TÉCNICO</text>
+  <text x="80" y="300" font-family="Raleway, Segoe UI, system-ui, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Migrar Oracle a</text>
+  <text x="80" y="382" font-family="Raleway, Segoe UI, system-ui, sans-serif" font-size="68" font-weight="700" fill="#ffffff">PostgreSQL</text>
+  <text x="80" y="464" font-family="Raleway, Segoe UI, system-ui, sans-serif" font-size="68" font-weight="700" fill="#ffffff">sin caídas</text>
+  <text x="80" y="520" font-family="Raleway, Segoe UI, system-ui, sans-serif" font-size="22" fill="#a8a9b4">postgresql  ·  oracle  ·  migraciones</text>
+  <text x="80" y="585" font-family="Raleway, Segoe UI, system-ui, sans-serif" font-size="18" letter-spacing="1" fill="#6f7782">Haleym Hidalgo Moyetones</text>
+  <rect x="1080" y="90" width="40" height="40" rx="8" fill="#149ddd" fill-opacity="0.18" stroke="#149ddd" stroke-opacity="0.6" />
+  <path d="M1092 104 h16 M1092 110 h16 M1092 116 h10" stroke="#149ddd" stroke-width="2" stroke-linecap="round" />
+</svg>

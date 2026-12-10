@@ -11,5 +11,6 @@ export const navigation: NavItem[] = [
   { href: "#resume", label: "Currículum", icon: "bi-file-earmark-text" },
   { href: "#portfolio", label: "Portafolio", icon: "bi-images" },
   { href: "#services", label: "Servicios", icon: "bi-hdd-stack" },
+  { href: "/blog", label: "Blog", icon: "bi-journal-text" },
   { href: "#contact", label: "Contacto", icon: "bi-envelope" },
 ];

@@ -6,6 +6,7 @@ import Skills from "@/components/sections/Skills";
 import Resume from "@/components/sections/Resume";
 import Portfolio from "@/components/sections/Portfolio";
 import Services from "@/components/sections/Services";
+import Blog from "@/components/sections/Blog";
 import Testimonials from "@/components/sections/Testimonials";
 import Contact from "@/components/sections/Contact";
 
@@ -23,6 +24,7 @@ export default function HomePage() {
       <Resume />
       <Portfolio />
       <Services />
+      <Blog />
       <Testimonials />
       <Contact />
     </>

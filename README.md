@@ -14,6 +14,7 @@ Portafolio personal de **Haleym Hidalgo M** — Refactorizado a **Next.js 16 (Ap
 - `typed.js` para el efecto de tipografía en el Hero
 - `react-hook-form` + `zod` para el formulario de contacto
 - `resend` para el envío de emails desde el Route Handler
+- Blog estático con **MDX en el repo** (`next-mdx-remote/rsc`, `gray-matter`, `remark-gfm`, `rehype-slug`) y `@tailwindcss/typography`
 
 ## Estructura
 
@@ -24,15 +25,22 @@ app/
 ├── globals.css             # Tailwind + tokens de tema (CSS variables)
 ├── portfolio/[slug]/       # Rutas SSG de detalle por proyecto
 ├── services/[slug]/        # Rutas SSG de detalle por servicio
+├── blog/                   # Listado, detalle SSG y RSS del blog
+│   ├── page.tsx
+│   ├── [slug]/page.tsx
+│   └── rss.xml/route.ts
 └── api/contact/route.ts    # POST endpoint (Resend + zod)
 
 components/
+├── blog/                   # PostCard, PostList y componentes MDX
 ├── layout/                 # Header, Footer, ScrollTop, Preloader
-└── sections/               # Hero, About, Stats, Skills, Resume, Portfolio, Services, Testimonials, Contact
+└── sections/               # Hero, About, Stats, Skills, Resume, Portfolio, Services, Blog, Testimonials, Contact
 
+content/blog/               # Posts en MDX (frontmatter validado con zod)
 data/                       # Contenido tipado (profile, navigation, skills, resume, projects, services, testimonials, stats)
-lib/                        # schemas (zod), cliente Resend
+lib/                        # schemas (zod), cliente Resend, capa de datos del blog
 public/img/                 # assets migrados desde /assets/img del template original
+public/img/blog/            # portadas de los artículos
 ```
 
 ## Comandos
@@ -41,7 +49,7 @@ public/img/                 # assets migrados desde /assets/img del template ori
 pnpm install
 cp .env.example .env.local  # editar con RESEND_API_KEY y CONTACT_TO_EMAIL
 pnpm dev                    # desarrollo
-pnpm build                  # build de producción (genera 21 rutas estáticas)
+pnpm build                  # build de producción (genera 26 rutas estáticas)
 pnpm start                  # servir build
 pnpm lint                   # ESLint
 ```
@@ -56,6 +64,30 @@ pnpm lint                   # ESLint
 | `CONTACT_FROM_EMAIL`  | Remitente verificado en Resend. Para tests: `onboarding@resend.dev`. |
 
 > En entorno de **desarrollo**, si `RESEND_API_KEY` no está definida, el Route Handler responde `200 { ok: true, devMode: true }` y sólo registra el payload por consola.
+
+## Blog
+
+Los artículos viven en `content/blog/*.mdx`. El nombre del archivo es el slug de
+la URL (`/blog/<slug>`) y el frontmatter se valida con zod en build:
+
+```yaml
+---
+title: "Título del artículo"
+description: "Resumen para listados, SEO y RSS."
+date: "2026-12-08"          # YYYY-MM-DD
+updated: "2026-12-10"       # opcional
+tags: ["laravel", "php"]
+cover: "/img/blog/mi-post/cover.svg"   # opcional
+coverAlt: "Descripción de la portada"
+draft: false                # true = solo visible en desarrollo
+---
+```
+
+- El listado `/blog`, el teaser de la home, el sitemap y el RSS se generan en
+  build. Un post con `draft: true` queda fuera de producción.
+- Los posts usan GFM (tablas, listas de tareas) y `rehype-slug` para anclas.
+- Para publicar: crear el `.mdx` (y su portada si aplica), verificar con
+  `pnpm build` y desplegar. No hay CMS ni base de datos.
 
 ## Notas
 
