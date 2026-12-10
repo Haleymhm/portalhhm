@@ -22,8 +22,8 @@ export default function Portfolio() {
       <div className="container section-title mx-auto">
         <h2>Portafolio</h2>
         <p>
-          Proyectos reales en sectores público y privado: migraciones críticas,
-          aplicaciones y portales.
+          Productos propios y proyectos reales en sectores público y privado:
+          aplicaciones, migraciones y portales.
         </p>
       </div>
 
@@ -73,6 +73,19 @@ export default function Portfolio() {
                 <p className="text-xs leading-5 text-gray-500">
                   {p.description}
                 </p>
+
+                {p.tech && p.tech.length > 0 && (
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {p.tech.slice(0, 3).map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[10px] font-medium text-gray-500"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-5">
                   <Link
