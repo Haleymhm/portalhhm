@@ -49,7 +49,7 @@ public/img/blog/            # portadas de los artículos
 pnpm install
 cp .env.example .env.local  # editar con RESEND_API_KEY y CONTACT_TO_EMAIL
 pnpm dev                    # desarrollo
-pnpm build                  # build de producción (genera 26 rutas estáticas)
+pnpm build                  # build de producción (genera 29 rutas estáticas)
 pnpm start                  # servir build
 pnpm lint                   # ESLint
 ```
@@ -88,6 +88,18 @@ draft: false                # true = solo visible en desarrollo
 - Los posts usan GFM (tablas, listas de tareas) y `rehype-slug` para anclas.
 - Para publicar: crear el `.mdx` (y su portada si aplica), verificar con
   `pnpm build` y desplegar. No hay CMS ni base de datos.
+
+## Portafolio
+
+Los proyectos viven en `data/projects.ts` y se agrupan por categoría:
+**Aplicaciones**, **Productos**, **Migraciones** y **Portales**. Cada ficha
+puede incluir stack (`tech`), demo (`details.projectUrl`), repositorio
+(`details.repoUrl`), enlaces extra (`details.links`) y bullets de valor
+(`details.highlights`).
+
+Los productos propios (**Extracto**, **CRM Minimalista** y **VeteriApp**)
+tienen ficha completa en `/portfolio/<slug>`, con demo y código enlazados.
+Las imágenes están en `public/img/portfolio/` (1200×900).
 
 ## Notas
 

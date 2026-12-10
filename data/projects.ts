@@ -1,4 +1,9 @@
-export type PortfolioCategory = "app" | "migration" | "web";
+export type PortfolioCategory = "app" | "migration" | "web" | "product";
+
+export interface PortfolioLink {
+  label: string;
+  url: string;
+}
 
 export interface PortfolioItem {
   slug: string;
@@ -7,15 +12,118 @@ export interface PortfolioItem {
   description: string;
   image: string;
   gallery: string;
+  tech?: string[];
   details?: {
     client?: string;
     projectDate?: string;
     projectUrl?: string;
+    repoUrl?: string;
+    links?: PortfolioLink[];
+    highlights?: string[];
     fullDescription?: string;
   };
 }
 
 export const portfolio: PortfolioItem[] = [
+  {
+    slug: "extracto",
+    title: "Extracto — Pipeline RAG documental",
+    category: "product",
+    description:
+      "Convierte facturas, recibos y contratos en datos estructurados y consultables en lenguaje natural con visión LLM y pgvector.",
+    image: "/img/portfolio/extracto.jpg",
+    gallery: "portfolio-gallery-app",
+    tech: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "PostgreSQL",
+      "pgvector",
+      "DeepSeek Vision",
+      "Zod",
+      "Vitest",
+    ],
+    details: {
+      projectDate: "2026",
+      projectUrl: "https://extractorrag.vercel.app/",
+      repoUrl: "https://github.com/Haleymhm/myrag",
+      highlights: [
+        "Ingesta multimodal de PDF, PNG, JPEG y WEBP con extracción estructurada.",
+        "Persistencia dual: tablas relacionales y embeddings vectoriales con índice HNSW.",
+        "Chat RAG con enrutamiento híbrido entre búsqueda semántica y consultas SQL.",
+      ],
+      fullDescription:
+        "Espacio de trabajo documental que ingiere PDFs e imágenes, extrae datos con un modelo multimodal, los valida con Zod y los persiste en PostgreSQL. Combina búsqueda vectorial con Text-to-SQL para responder preguntas sobre los documentos citando siempre la fuente.",
+    },
+  },
+  {
+    slug: "crm-minimalista",
+    title: "CRM Minimalista",
+    category: "product",
+    description:
+      "CRM para agencias y negocios de servicios: pipeline Kanban, cotizaciones, facturación y seguimiento de clientes.",
+    image: "/img/portfolio/crm-minimalista.jpg",
+    gallery: "portfolio-gallery-app",
+    tech: [
+      "Next.js 16",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Auth.js",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "dnd-kit",
+    ],
+    details: {
+      projectDate: "2026",
+      projectUrl: "https://crm-minimalist.vercel.app",
+      repoUrl: "https://github.com/Haleymhm/crm-freelancer",
+      highlights: [
+        "Pipeline visual con dnd-kit y estados personalizables.",
+        "Cotizaciones, facturas y recordatorios de seguimiento.",
+        "Dashboard de ventas, conversión y exportación a CSV.",
+      ],
+      fullDescription:
+        "CRM ligero que cubre el ciclo comercial de una agencia: contactos y empresas, pipeline Kanban, cotizaciones, recordatorios, facturación básica y reportes. Construido con Next.js, Prisma y PostgreSQL, con autenticación por credenciales.",
+    },
+  },
+  {
+    slug: "veteriapp",
+    title: "VeteriApp — Gestión veterinaria",
+    category: "product",
+    description:
+      "Plataforma web y móvil para clínicas veterinarias: agenda, historial médico, roles, PDF y notificaciones.",
+    image: "/img/portfolio/veteriapp.jpg",
+    gallery: "portfolio-gallery-app",
+    tech: [
+      "Next.js 16",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "React Native",
+      "Expo",
+      "Resend",
+      "FullCalendar",
+    ],
+    details: {
+      projectDate: "2026",
+      projectUrl: "https://veteriapp-web.vercel.app",
+      repoUrl: "https://github.com/Haleymhm/VeteriApp-web",
+      links: [
+        {
+          label: "App móvil",
+          url: "https://github.com/Haleymhm/VeteriApp-mobile",
+        },
+      ],
+      highlights: [
+        "Roles Admin, Veterinario, Recepcionista y Cliente con autenticación JWT.",
+        "Agenda con FullCalendar, historial médico completo y exportación PDF.",
+        "App móvil del portal del cliente con React Native + Expo.",
+      ],
+      fullDescription:
+        "Sistema integral para clínicas veterinarias con portal de clientes y app móvil. Gestiona usuarios y roles, mascotas, citas con calendario, historial médico (vacunas, desparasitación, consultas), generación de PDF, personalización de marca y notificaciones por email.",
+    },
+  },
   {
     slug: "registro-empresas-sii",
     title: "Registro de Empresas y Sociedades — SII",
@@ -141,6 +249,7 @@ export const portfolio: PortfolioItem[] = [
 export const portfolioCategories: { id: PortfolioCategory | "all"; label: string }[] = [
   { id: "all", label: "Todos" },
   { id: "app", label: "Aplicaciones" },
+  { id: "product", label: "Productos" },
   { id: "migration", label: "Migraciones" },
   { id: "web", label: "Portales" },
 ];

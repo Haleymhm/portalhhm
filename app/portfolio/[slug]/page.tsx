@@ -31,8 +31,8 @@ export function generateMetadata({
         images: [
           {
             url: project.image,
-            width: 1024,
-            height: 768,
+            width: 1200,
+            height: 900,
             alt: project.title,
           },
         ],
@@ -86,6 +86,19 @@ export default async function PortfolioDetailPage({
           {project.description}
         </p>
 
+        {project.tech && project.tech.length > 0 && (
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {project.tech.map((tech) => (
+              <li
+                key={tech}
+                className="rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-600"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+        )}
+
         {facts.length > 0 && (
           <dl className="mt-6 grid gap-4 rounded border border-gray-200 bg-white p-5 sm:grid-cols-2">
             {facts.map((fact) => (
@@ -121,15 +134,63 @@ export default async function PortfolioDetailPage({
           </div>
         )}
 
-        {project.details?.projectUrl && (
-          <a
-            href={project.details.projectUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-sm bg-[var(--accent)] px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-          >
-            Ver proyecto <i className="bi bi-box-arrow-up-right ml-2" />
-          </a>
+        {project.details?.highlights && project.details.highlights.length > 0 && (
+          <div className="mt-8">
+            <h2 className="text-xl font-bold">Lo que incluye</h2>
+            <ul className="mt-3 space-y-2">
+              {project.details.highlights.map((highlight) => (
+                <li
+                  key={highlight}
+                  className="flex gap-2 text-sm leading-6 text-gray-700"
+                >
+                  <i
+                    className="bi bi-check2 mt-1 text-[var(--accent)]"
+                    aria-hidden="true"
+                  />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {(project.details?.projectUrl ||
+          project.details?.repoUrl ||
+          (project.details?.links && project.details.links.length > 0)) && (
+          <div className="mt-6 flex flex-wrap gap-3">
+            {project.details?.projectUrl && (
+              <a
+                href={project.details.projectUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex min-h-11 items-center justify-center rounded-sm bg-[var(--accent)] px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                Ver demo <i className="bi bi-box-arrow-up-right ml-2" />
+              </a>
+            )}
+            {project.details?.repoUrl && (
+              <a
+                href={project.details.repoUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex min-h-11 items-center justify-center rounded-sm border border-gray-300 bg-white px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                Código <i className="bi bi-github ml-2" />
+              </a>
+            )}
+            {project.details?.links?.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex min-h-11 items-center justify-center rounded-sm border border-gray-300 bg-white px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                {link.label}
+                <i className="bi bi-box-arrow-up-right ml-2" />
+              </a>
+            ))}
+          </div>
         )}
 
         <nav
