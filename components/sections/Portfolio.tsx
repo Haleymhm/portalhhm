@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -17,17 +18,17 @@ export default function Portfolio() {
     filter === "all" ? portfolio : portfolio.filter((p) => p.category === filter);
 
   return (
-    <section id="portfolio" className="portfolio section light">
+    <section id="portfolio" className="section light">
       <div className="container section-title mx-auto">
-        <h2>Portfolio</h2>
+        <h2>Portafolio</h2>
         <p>
-          Proyectos reales en sectores público y privado: migraciones
-          críticas, aplicaciones y portales.
+          Proyectos reales en sectores público y privado: migraciones críticas,
+          aplicaciones y portales.
         </p>
       </div>
 
       <div className="container mx-auto">
-        <ul className="portfolio-filters mb-8 flex flex-wrap justify-center gap-2">
+        <ul className="mb-8 flex flex-wrap justify-center gap-2">
           {portfolioCategories.map((c) => (
             <li key={c.id}>
               <button
@@ -46,19 +47,19 @@ export default function Portfolio() {
           ))}
         </ul>
 
-        <div className="row-isotope grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p) => (
             <article
               key={p.slug}
-              className="portfolio-item group flex h-full flex-col overflow-hidden rounded border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group flex h-full flex-col overflow-hidden rounded border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <div className="aspect-[16/9] overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <Image
                   src={p.image}
                   alt={p.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
               </div>
 
@@ -69,7 +70,9 @@ export default function Portfolio() {
                 <h3 className="mb-3 text-sm font-bold text-[var(--foreground)]">
                   {p.title}
                 </h3>
-                <p className="text-xs leading-5 text-gray-500">{p.description}</p>
+                <p className="text-xs leading-5 text-gray-500">
+                  {p.description}
+                </p>
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-5">
                   <Link

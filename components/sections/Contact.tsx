@@ -32,18 +32,18 @@ export default function Contact() {
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        throw new Error(body?.error || "Request failed");
+        throw new Error(body?.error || "La solicitud falló");
       }
       setStatus("success");
       reset();
     } catch (err) {
       setStatus("error");
-      setServerError(err instanceof Error ? err.message : "Unexpected error");
+      setServerError(err instanceof Error ? err.message : "Error inesperado");
     }
   };
 
   return (
-    <section id="contact" className="contact section">
+    <section id="contact" className="section">
       <div className="container section-title mx-auto">
         <h2>Contacto</h2>
         <p>¿Hablamos? Escríbeme para conversar sobre tu proyecto u oportunidad.</p>
@@ -51,11 +51,11 @@ export default function Contact() {
 
       <div className="container mx-auto grid gap-8 md:grid-cols-12">
         <div className="md:col-span-5">
-          <div className="info-wrap space-y-4">
+          <div className="space-y-4">
             {[
-              { icon: "bi-geo-alt", title: "Location", value: profile.contact.address },
-              { icon: "bi-telephone", title: "Call Us", value: profile.contact.phone },
-              { icon: "bi-envelope", title: "Email Us", value: profile.contact.email },
+              { icon: "bi-geo-alt", title: "Ubicación", value: profile.contact.address },
+              { icon: "bi-telephone", title: "Teléfono", value: profile.contact.phone },
+              { icon: "bi-envelope", title: "Correo", value: profile.contact.email },
             ]
               .filter((i) => i.value)
               .map((i) => (
@@ -65,7 +65,7 @@ export default function Contact() {
           <div className="mt-4">
             <iframe
               src={profile.contact.mapEmbedUrl}
-              title="Map"
+              title="Mapa de ubicación de Gran Santiago"
               style={{ border: 0, width: "100%", height: 270 }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -77,48 +77,68 @@ export default function Contact() {
         <div className="md:col-span-7">
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className="php-email-form space-y-4"
+            className="space-y-4"
             noValidate
           >
             <div className="grid gap-4 md:grid-cols-2">
               <Field
                 id="name-field"
-                label="Your Name"
+                label="Tu nombre"
+                autoComplete="name"
                 error={errors.name?.message}
                 {...register("name")}
               />
               <Field
                 id="email-field"
-                label="Your Email"
+                label="Tu correo"
                 type="email"
+                autoComplete="email"
                 error={errors.email?.message}
                 {...register("email")}
               />
             </div>
             <Field
               id="subject-field"
-              label="Subject"
+              label="Asunto"
               error={errors.subject?.message}
               {...register("subject")}
             />
+            {/* Honeypot anti-spam: oculto para personas, visible para bots. */}
+            <div
+              className="absolute left-[-9999px] h-px w-px overflow-hidden"
+              aria-hidden="true"
+            >
+              <label htmlFor="website-field">No rellenar este campo</label>
+              <input
+                id="website-field"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                {...register("website")}
+              />
+            </div>
             <TextAreaField
               id="message-field"
-              label="Message"
+              label="Mensaje"
               rows={10}
               error={errors.message?.message}
               {...register("message")}
             />
 
             <div className="text-center">
-              {status === "loading" && <div className="loading text-sm">Loading</div>}
+              {status === "loading" && (
+                <div className="text-sm" role="status">
+                  Enviando…
+                </div>
+              )}
               {status === "error" && (
-                <div className="error-message text-sm text-red-600">
-                  {serverError || "An error occurred. Please try again."}
+                <div className="text-sm text-red-600" role="alert">
+                  {serverError || "Ocurrió un error. Inténtalo de nuevo."}
                 </div>
               )}
               {status === "success" && (
-                <div className="sent-message text-sm text-green-600">
-                  Your message has been sent. Thank you!
+                <div className="text-sm text-green-600" role="status">
+                  Mensaje enviado. ¡Gracias!
                 </div>
               )}
               <button
@@ -126,7 +146,7 @@ export default function Contact() {
                 disabled={status === "loading"}
                 className="mt-4 inline-block rounded bg-[var(--accent)] px-6 py-3 text-white transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                Send Message
+                Enviar mensaje
               </button>
             </div>
           </form>
@@ -146,8 +166,8 @@ function InfoItem({
   value: string;
 }) {
   return (
-    <div className="info-item flex items-start gap-3">
-      <i className={`bi ${icon} text-2xl text-[var(--accent)]`} />
+    <div className="flex items-start gap-3">
+      <i className={`bi ${icon} text-2xl text-[var(--accent)]`} aria-hidden="true" />
       <div>
         <h3 className="text-sm font-bold uppercase">{title}</h3>
         <p className="text-sm text-gray-600">{value}</p>
@@ -161,6 +181,7 @@ function Field({
   error,
   ...input
 }: React.InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) {
+  const errorId = input.id ? `${input.id}-error` : undefined;
   return (
     <div>
       <label className="mb-2 block pb-2 text-sm font-medium" htmlFor={input.id}>
@@ -169,10 +190,16 @@ function Field({
       <input
         {...input}
         aria-invalid={!!error}
-        className={`w-full rounded border px-3 py-2 text-sm outline-none focus:border-[var(--accent)] ${error ? "border-red-500" : "border-gray-300"
-          }`}
+        aria-describedby={error ? errorId : undefined}
+        className={`w-full rounded border px-3 py-2 text-sm outline-none focus:border-[var(--accent)] ${
+          error ? "border-red-500" : "border-gray-300"
+        }`}
       />
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && (
+        <p id={errorId} className="text-xs text-red-600">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -182,6 +209,7 @@ function TextAreaField({
   error,
   ...input
 }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string; error?: string }) {
+  const errorId = input.id ? `${input.id}-error` : undefined;
   return (
     <div>
       <label className="mb-2 block pb-2 text-sm font-medium" htmlFor={input.id}>
@@ -190,10 +218,16 @@ function TextAreaField({
       <textarea
         {...input}
         aria-invalid={!!error}
-        className={`w-full rounded border px-3 py-2 text-sm outline-none focus:border-[var(--accent)] ${error ? "border-red-500" : "border-gray-300"
-          }`}
+        aria-describedby={error ? errorId : undefined}
+        className={`w-full rounded border px-3 py-2 text-sm outline-none focus:border-[var(--accent)] ${
+          error ? "border-red-500" : "border-gray-300"
+        }`}
       />
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && (
+        <p id={errorId} className="text-xs text-red-600">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

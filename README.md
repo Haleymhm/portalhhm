@@ -7,6 +7,7 @@ Portafolio personal de **Haleym Hidalgo M** — Refactorizado a **Next.js 16 (Ap
 - Next.js 16 (App Router, Server Components, Route Handlers)
 - React 19, TypeScript
 - Tailwind CSS v4 + `bootstrap-icons` (mantiene la cosmética del template original)
+- Raleway self-hosted con `next/font/local` (`app/fonts/`): el build no depende de Google Fonts
 - Framer Motion (`useInView`, `motion`) para animaciones de entrada y barras de skills
 - `swiper/react` para el carrusel de testimonios
 - `react-countup` para contadores animados
@@ -40,7 +41,7 @@ public/img/                 # assets migrados desde /assets/img del template ori
 pnpm install
 cp .env.example .env.local  # editar con RESEND_API_KEY y CONTACT_TO_EMAIL
 pnpm dev                    # desarrollo
-pnpm build                  # build de producción (genera 15 rutas estáticas)
+pnpm build                  # build de producción (genera 21 rutas estáticas)
 pnpm start                  # servir build
 pnpm lint                   # ESLint
 ```
@@ -49,6 +50,7 @@ pnpm lint                   # ESLint
 
 | Variable              | Descripción                                          |
 | --------------------- | ---------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`| URL pública del sitio (canonical, sitemap, robots, JSON-LD). |
 | `RESEND_API_KEY`      | API key de [Resend](https://resend.com).             |
 | `CONTACT_TO_EMAIL`    | Email destino de los mensajes. Por defecto `haleymhm@gmail.com`. |
 | `CONTACT_FROM_EMAIL`  | Remitente verificado en Resend. Para tests: `onboarding@resend.dev`. |

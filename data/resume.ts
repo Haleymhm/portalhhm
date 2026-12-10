@@ -30,7 +30,7 @@ export const resume: Resume = {
   summary: {
     name: "Haleym Hidalgo Moyetones",
     intro:
-      "AI Engineer y Technical Leader con 20 años de experiencia. Evolucioné de desarrollador Full Stack a referente técnico que cierra la brecha entre las necesidades del negocio y la ejecución técnica, en sectores públicos y privados.",
+      "Ingeniero de IA y Líder Técnico con 20 años de experiencia. Evolucioné de desarrollador Full Stack a referente técnico que cierra la brecha entre las necesidades del negocio y la ejecución técnica, en sectores públicos y privados.",
     bullets: [
       "Gran Santiago, Chile",
       "haleymhm@gmail.com",
@@ -39,7 +39,7 @@ export const resume: Resume = {
   },
   groups: [
     {
-      heading: "Education",
+      heading: "Educación",
       items: [
         {
           title: "T.S.U. Analista de Sistemas, Informática",
@@ -55,7 +55,7 @@ export const resume: Resume = {
       ],
     },
     {
-      heading: "Professional Experience",
+      heading: "Experiencia Profesional",
       items: [
         {
           title: "Desarrollador Fullstack",

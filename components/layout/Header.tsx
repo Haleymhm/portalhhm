@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
@@ -30,68 +31,116 @@ export default function Header() {
     return () => observer.disconnect();
   }, []);
 
+  // Cierra con Escape y bloquea el scroll de fondo mientras el drawer está abierto.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  // En desktop el drawer no existe; evita que quede "abierto" al redimensionar.
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1280px)");
+    const onChange = () => {
+      if (query.matches) setOpen(false);
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
   return (
-    <header
-      id="header"
-      className={`header dark-background fixed inset-y-0 left-0 z-50 flex w-full max-w-[300px] flex-col bg-sidebar text-white transition-transform duration-300 ease-out xl:translate-x-0 ${
-        open ? "translate-x-0" : "-translate-x-full"
-      }`}
-    >
-      <button
-        type="button"
-        aria-label="Toggle navigation"
-        onClick={() => setOpen((v) => !v)}
-        className="header-toggle xl:hidden absolute right-[-42px] top-3 z-50 flex h-10 w-10 items-center justify-center bg-[var(--accent)] text-white"
-      >
-        <i className={`bi ${open ? "bi-x" : "bi-list"} text-2xl`} />
-      </button>
-
-      <div className="profile-img mt-12 flex justify-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={profile.profileImage}
-          alt={profile.name}
-          className="h-32 w-32 rounded-full object-cover ring-4 ring-white/10"
+    <>
+      {open && (
+        <button
+          type="button"
+          aria-label="Cerrar menú"
+          tabIndex={-1}
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-40 cursor-default bg-black/50 xl:hidden"
         />
-      </div>
+      )}
 
-      <Link
-        href="/"
-        className="logo flex items-center justify-center py-4 text-center"
+      <header
+        id="header"
+        className={`fixed inset-y-0 left-0 z-50 flex w-full max-w-[300px] flex-col bg-sidebar text-white transition-transform duration-300 ease-out xl:translate-x-0 ${
+          open ? "translate-x-0" : "-translate-x-full"
+        }`}
       >
-        <span className="sitename block text-2xl font-bold tracking-wide">
-          {profile.name}
-        </span>
-      </Link>
+        <button
+          type="button"
+          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={open}
+          aria-controls="navmenu"
+          onClick={() => setOpen((v) => !v)}
+          className="xl:hidden absolute right-[-42px] top-3 z-50 flex h-10 w-10 items-center justify-center bg-[var(--accent)] text-white"
+        >
+          <i className={`bi ${open ? "bi-x" : "bi-list"} text-2xl`} />
+        </button>
 
-      <div className="social-links my-3 flex justify-center gap-3 text-center">
-        {profile.social.map((s) => (
-          <a
-            key={s.name}
-            href={s.url}
-            target="_blank"
-            rel="noreferrer noopener"
-            className={`text-sidebar-text hover:text-white transition-colors`}
-            aria-label={s.name}
-          >
-            <i className={`bi ${s.icon} text-xl`} />
-          </a>
-        ))}
-      </div>
+        <div className="mt-12 flex justify-center">
+          <Image
+            src={profile.profileImage}
+            alt={profile.name}
+            width={128}
+            height={128}
+            sizes="128px"
+            priority
+            className="h-32 w-32 rounded-full object-cover ring-4 ring-white/10"
+          />
+        </div>
 
-      <nav id="navmenu" className="navmenu mt-2 w-full overflow-y-auto px-3">
-        <ul className="space-y-1">
-          {navigation.map((item) => (
-            <NavLink
-              key={item.label}
-              item={item}
-              active={active}
-              onSelect={() => setOpen(false)}
-            />
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          className="flex items-center justify-center py-4 text-center"
+        >
+          <span className="block text-2xl font-bold tracking-wide">
+            {profile.name}
+          </span>
+        </Link>
+
+        <div className="my-3 flex justify-center gap-3 text-center">
+          {profile.social.map((s) => (
+            <a
+              key={s.name}
+              href={s.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-sidebar-text hover:text-white transition-colors"
+              aria-label={s.name}
+            >
+              <i className={`bi ${s.icon} text-xl`} />
+            </a>
           ))}
-        </ul>
-      </nav>
-    </header>
+        </div>
+
+        <nav
+          id="navmenu"
+          aria-label="Navegación principal"
+          className="mt-2 w-full overflow-y-auto px-3"
+        >
+          <ul className="space-y-1">
+            {navigation.map((item) => (
+              <NavLink
+                key={item.label}
+                item={item}
+                active={active}
+                onSelect={() => setOpen(false)}
+              />
+            ))}
+          </ul>
+        </nav>
+      </header>
+    </>
   );
 }
 
@@ -128,6 +177,7 @@ function NavLink({
       <Link
         href={resolvedHref}
         onClick={handleClick}
+        aria-current={isActive && !hasChildren ? "location" : undefined}
         className={linkClass}
       >
         {item.icon && <i className={`bi ${item.icon}`} />}
@@ -146,6 +196,7 @@ function NavLink({
             <li key={c.label}>
               <a
                 href={c.href}
+                onClick={onSelect}
                 className="block rounded px-3 py-2 text-sm text-sidebar-text hover:text-white"
               >
                 {c.label}

@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { skills, type Skill } from "@/data/skills";
 
-export default function SkillsSection() {
+export default function Skills() {
   const left = skills.filter(
     (s) => s.category === "frontend",
   ) as Skill[];
@@ -13,9 +13,9 @@ export default function SkillsSection() {
   ) as Skill[];
 
   return (
-    <section id="skills" className="skills section light">
+    <section id="skills" className="section light">
       <div className="container section-title mx-auto">
-        <h2>Skills</h2>
+        <h2>Habilidades</h2>
         <p>Tecnologías con las que trabajo a diario.</p>
       </div>
 
@@ -32,13 +32,13 @@ function SkillsColumn({ skills }: { skills: Skill[] }) {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <div ref={ref} className="skills-animation space-y-4">
+    <div ref={ref} className="space-y-4">
       {skills.map((s) => (
-        <div key={s.name} className="progress">
-          <span className="skill flex justify-between text-sm font-semibold uppercase tracking-wide">
+        <div key={s.name}>
+          <div className="flex justify-between text-sm font-semibold uppercase tracking-wide">
             <span>{s.name}</span>
-            <i className="val">{s.value}%</i>
-          </span>
+            <span className="not-italic">{s.value}%</span>
+          </div>
           <div className="mt-1 h-1.5 w-full rounded-full bg-gray-200">
             <motion.div
               className="h-full rounded-full bg-[var(--accent)]"

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -8,7 +9,7 @@ import { testimonials } from "@/data/testimonials";
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="testimonials section light">
+    <section id="testimonials" className="section light">
       <div className="container section-title mx-auto">
         <h2>Testimonios</h2>
         <p>Lo que dicen quienes han trabajado conmigo.</p>
@@ -24,27 +25,29 @@ export default function Testimonials() {
           slidesPerView={1}
           breakpoints={{
             320: { slidesPerView: 1, spaceBetween: 30 },
-            1200: { slidesPerView: 3, spaceBetween: 1 },
+            1200: { slidesPerView: 3, spaceBetween: 30 },
           }}
           modules={[Autoplay, Pagination]}
         >
           {testimonials.map((t) => (
             <SwiperSlide key={t.name} className="px-2 py-4">
-              <div className="testimonial-item rounded bg-white p-6 shadow-sm">
-                <p className="fst-italic text-sm text-gray-700">
-                  <i className="bi bi-quote quote-icon-left mr-1 text-[var(--accent)]" />
+              <div className="rounded bg-white p-6 shadow-sm">
+                <p className="text-sm italic text-gray-700">
+                  <i className="bi bi-quote mr-1 text-[var(--accent)]" aria-hidden="true" />
                   <span>{t.quote}</span>
-                  <i className="bi bi-quote quote-icon-right ml-1 text-[var(--accent)]" />
+                  <i className="bi bi-quote ml-1 text-[var(--accent)]" aria-hidden="true" />
                 </p>
                 {t.image ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
+                  <Image
                     src={t.image}
                     alt={t.name}
-                    className="testimonial-img mx-auto mt-3 h-20 w-20 rounded-full border-4 border-white shadow object-cover"
+                    width={80}
+                    height={80}
+                    sizes="80px"
+                    className="mx-auto mt-3 h-20 w-20 rounded-full border-4 border-white object-cover shadow"
                   />
                 ) : (
-                  <div className="testimonial-img mx-auto mt-3 flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-[var(--accent)] text-xl font-bold text-white shadow">
+                  <div className="mx-auto mt-3 flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-[var(--accent)] text-xl font-bold text-white shadow">
                     {t.name
                       .replace(/[.,]/g, "")
                       .split(/\s+/)
