@@ -1,0 +1,153 @@
+---
+title: "Construir con IA sin perder criterio técnico"
+description: "Cómo pasar de escribir código a diseñar sistemas gobernables con agentes de IA usando arquitectura modular, especificaciones proporcionales al riesgo y verificación real."
+date: "2026-12-15"
+tags: ["ia", "arquitectura", "criterio-tecnico", "testing"]
+cover: "/img/blog/construir-con-ia-sin-perder-criterio-tecnico/cover.svg"
+coverAlt: "Portada del artículo sobre construir con IA sin perder criterio técnico"
+draft: false
+---
+
+La inteligencia artificial puede escribir miles de líneas de código en minutos.
+Para un prototipo rápido eso es una ventaja evidente. El problema aparece
+cuando el proyecto crece y confundimos velocidad de generación con ingeniería:
+aunque la IA escriba código rápido, todavía no sabe decidir por ti cómo
+organizar un sistema para que escale sin romperse al primer cambio. Construir
+con IA sin perder criterio técnico no consiste en competir con el modelo
+tecleando más rápido ni en revisar cada línea a mano por nostalgia; consiste en
+asumir el rol de arquitecto del sistema para proteger las reglas del negocio y
+mantener el control sobre las decisiones críticas.
+
+## El síntoma
+
+Estos son los olores que suelen aparecer cuando se construye con agentes sin
+criterio arquitectónico:
+
+- El agente inventa reglas de negocio que nadie pidió (como decidir políticas de
+  cobro, reembolsos o flujos de autenticación por su cuenta).
+- El contexto de la conversación se resume o se pierde al abrir una sesión
+  nueva, haciendo que el modelo improvise desde cero.
+- Una aplicación generada a base de prompts aislados funciona en local, pero
+  colapsa cuando aumentan el tráfico o los cambios.
+- La terminal oculta lo que el agente ejecuta en segundo plano y las soluciones
+  terminan apoyándose en suposiciones falsas que el modelo alucinó.
+
+Cuando aparecen juntos, el desarrollador deja de dirigir el sistema y pasa a
+apagar incendios sobre un código que no diseñó.
+
+## El rol del arquitecto y cuatro piezas que bastan
+
+El papel del programador está dejando de ser el de quien pica código a mano
+para convertirse en el del arquitecto de software: quien define qué hace el
+sistema, qué limitaciones tiene, cómo se estructuran las carpetas y qué
+convenciones debe seguir todo el código generado. Para sostener ese criterio sin
+burocracia innecesaria, conviene apoyarse en cuatro enfoques complementarios:
+
+- **Vertical Slicing (Slice Driven)**: construir funcionalidades por rebanadas
+  completas de punta a punta para mantener límites claros y controlar el tamaño
+  del contexto que maneja la IA.
+- **Arquitectura Hexagonal**: aislar la lógica de negocio para que las reglas
+  centrales de la aplicación no dependan de ningún framework externo.
+- **SDD (Spec Driven Development)**: fijar una especificación como única fuente
+  de verdad antes de implementar cuando el problema es claro y el costo de
+  equivocarse es alto.
+- **ODD (Organic Driven Development)**: explorar el repositorio en modo de solo
+  lectura y adaptar la planificación al tamaño, comprensión y riesgo real de
+  cada tarea cuando hay incertidumbre.
+
+La regla de decisión es simple: la arquitectura define las fronteras del
+sistema, y el riesgo de cada tarea define cuánta ceremonia necesitas antes de
+que la IA escriba código.
+
+## Un ejemplo concreto
+
+Imagina una aplicación de reservas para una clínica dental a la que le pides
+añadir un módulo de pagos. Si operas bajo vibe coding, el agente generará un
+flujo en minutos, pero decidirá por su cuenta si se cobra el total o solo una
+señal, qué ocurre si el paciente cancela o cómo actuar cuando falla la pasarela.
+En un proyecto real, esas decisiones inventadas se convierten en errores en
+producción.
+
+Con criterio técnico, primero separas la intención arquitectónica del detalle de
+implementación. Si el módulo tiene reglas financieras estrictas, aplicas SDD
+junto con el stack de pruebas (BDD y TDD):
+
+```md
+## Especificación (SDD): Reservas con señal
+- Qué hace: el paciente paga una entrada de 20 al reservar y la recupera si cancela con un día de antelación.
+- Invariante: ninguna reserva pagada puede confirmarse sin registro de transacción válido.
+
+# Comportamiento de negocio (BDD)
+Dado que un paciente reservó pagando 20 de señal
+Cuando cancela la cita con más de un día de antelación
+Entonces el sistema debe iniciar la devolución de los 20.
+```
+
+Si en cambio estás explorando una mejora dentro de un proyecto existente, ODD
+obliga al agente a leer el código en modo de solo lectura primero para descubrir
+qué módulos ya existen, hacer preguntas sobre las dudas reales de producto y
+decidir si basta un cambio directo o si hace falta un documento de seguimiento
+con alcance, tareas y registro de decisiones.
+
+## Dónde queda el criterio humano
+
+Delegar la escritura de código no significa delegar el criterio técnico ni la
+propiedad del producto. En flujos de agentes más avanzados como ASDD (Agent Spec
+Driven Development), si el modelo detecta una decisión que afecta al núcleo del
+negocio y no puede resolver sin asumir riesgos, la registra y espera aprobación
+humana en lugar de improvisar.
+
+Aun así, no todo cambio merece el mismo nivel de rigor. En tareas pequeñas y
+bien acotadas —como ajustar un texto o un detalle visual—, exigir documentación
+extensa solo frena al equipo; en cambios críticos sobre pagos, permisos o datos
+sensibles, la especificación y los límites arquitectónicos pagan su costo desde
+el primer día.
+
+> La pregunta no es "cuánto código escribe la IA por mí", sino "qué decisiones
+> siguen siendo mías para que el sistema no se rompa mañana".
+
+## Verificación que sí da confianza
+
+En el desarrollo con agentes, la disciplina se sostiene priorizando la
+verificación sobre la mera generación de código. Un flujo sólido combina tres
+niveles que no compiten entre sí:
+
+- **TDD en la base**: pruebas unitarias escritas antes del código mediante el
+  ciclo rojo-verde-refactorizar para asegurar la corrección técnica de cada
+  pieza.
+- **BDD en la capa intermedia**: escenarios en lenguaje natural que validan que
+  el sistema cumple lo que el negocio realmente necesita.
+- **SDD y revisión independiente en la cima**: verificación contra los contratos
+  arquitectónicos y, cuando se tocan áreas de alto riesgo como contraseñas,
+  permisos o datos irrecuperables, revisión por un segundo agente que no
+  participó en la escritura del código.
+
+De este modo, la documentación deja de ser un archivo muerto y se convierte en
+pruebas ejecutables y contratos que el arnés del agente debe demostrar antes de
+dar una tarea por terminada.
+
+## Errores que evitar
+
+- Dejar archivos de instrucciones o documentos de diseño desactualizados; un
+  documento viejo puede ser peor que no tener ninguno porque el agente lo lee y
+  lo toma como verdad.
+- Aprobar cambios o especificaciones sin revisar qué decisiones de producto
+  asumió el modelo por su cuenta.
+- Escribir todo el sistema en un único prompt gigante sin modularidad ni límites
+  de contexto.
+- Aplicar el mismo proceso pesado a cambios triviales hasta que el equipo se
+  agota y abandona la metodología por completo.
+
+Las metodologías, los arneses y la arquitectura son herramientas para mantener
+la consistencia y reducir el costo del cambio, no dogmas. Si una regla no te
+ayuda a conservar el control del sistema, sobra.
+
+## Conclusión
+
+Construir con IA sin perder criterio técnico exige dejar de actuar como quien
+solo dicta código y empezar a diseñar el entorno donde los agentes trabajan.
+Combinar arquitectura modular, exploración orgánica cuando hace falta descubrir
+y especificaciones claras donde el error cuesta caro permite aprovechar la
+velocidad de los modelos sin entregarles el timón del producto. Si estás
+ordenando la arquitectura de un proyecto asistido por IA y quieres contrastar
+el enfoque, [escríbeme](/#contact).
