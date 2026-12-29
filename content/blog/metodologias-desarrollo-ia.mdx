@@ -1,0 +1,146 @@
+---
+title: "Metodologías de desarrollo con IA: gobernanza sin burocracia"
+description: "Una guía práctica sobre Vibe Coding, SDD, ODD y ASDD para dirigir agentes de IA sin perder el control de la arquitectura ni caer en documentación innecesaria."
+date: "2026-12-29"
+tags: ["ia", "metodologias", "arquitectura", "testing"]
+cover: "/img/blog/metodologias-desarrollo-ia/cover.svg"
+coverAlt: "Portada del artículo sobre metodologías principales de desarrollo con IA"
+draft: false
+---
+
+La inteligencia artificial invita a avanzar rápido: pides una funcionalidad, ves
+aparecer líneas de código en segundos y en minutos tienes algo que compila. Para
+un prototipo o un experimento de fin de semana eso es una ventaja. El problema
+aparece cuando el proyecto crece y el agente empieza a tomar decisiones de
+producto por su cuenta, pierde el contexto de conversaciones anteriores o
+introduce deuda técnica difícil de rastrear. Gobernar el desarrollo con IA no
+consiste en copiar ceremonias rígidas; consiste en mantener el control sobre las
+decisiones críticas y la arquitectura del sistema.
+
+## El síntoma
+
+Estos son los olores que suelen aparecer cuando se programa con agentes sin una
+metodología clara:
+
+- Agentes que inventan reglas de negocio no solicitadas (como definir políticas
+  de cobro o añadir métodos de autenticación que nadie pidió).
+- Pérdida de contexto en conversaciones largas o al abrir una sesión nueva,
+  haciendo que el modelo improvise o duplique código.
+- Cambios mínimos de tres líneas que terminan en decenas de interacciones y
+  refactorizaciones innecesarias.
+- Código generado sobre suposiciones falsas y con vulnerabilidades cuando se
+  opera sin límites operativos ni verificación.
+
+Cuando aparecen juntos, la velocidad inicial se convierte en pérdida de control
+sobre la aplicación.
+
+## Cuatro enfoques que conviene distinguir
+
+No hace falta inventar un proceso nuevo para cada proyecto. En el desarrollo
+asistido por IA destacan cuatro enfoques bien diferenciados:
+
+- **Vibe Coding**: programación informal en la que el modelo modifica el código
+  sin límites claros ni planificación previa; sirve para explorar prototipos
+  rápidos, pero acumula deuda técnica y riesgos en producción.
+- **SDD (Spec Driven Development)**: gobernanza de arriba hacia abajo donde una
+  especificación formal (el qué y el porqué) actúa como única fuente de verdad
+  antes de escribir código.
+- **ODD (Organic Driven Development)**: agilidad de abajo hacia arriba inspirada
+  en la jardinería; explora el proyecto primero y escala la planificación según
+  el tamaño, la comprensión y el riesgo real de cada tarea.
+- **ASDD (Agent Spec Driven Development)**: adaptación del SDD para agentes
+  dentro de un arnés de ejecución; integra la verificación dentro de cada tarea
+  individual y reserva las decisiones críticas para aprobación humana.
+
+La regla de criterio es simple: cuanto más difuso es el problema y menor es el
+costo de equivocarse, más conviene explorar de forma orgánica; cuanto más claro
+es el problema y mayor es el riesgo, más peso debe tener la especificación.
+
+## Un ejemplo concreto
+
+Imagina un sistema universitario de reservas de salas con reglas estrictas: una
+sala no puede tener dos reservas simultáneas, no se permiten reservas en el
+pasado y cada reserva pertenece a un responsable.
+
+Con SDD, el trabajo empieza formalizando esas reglas en una especificación antes
+de tocar el código:
+
+```md
+## Especificación: Reserva de salas
+- Qué hace: permite consultar salas disponibles, reservar horarios y cancelar reservas propias.
+- Restricciones: sin reservas en el pasado; si dos solicitudes compiten por el mismo horario, solo una se confirma.
+- Criterio de verificación: al intentar reservar un horario ya ocupado, el sistema rechaza la segunda solicitud.
+```
+
+A partir de ese contrato, el agente propone el plan técnico (modelo de datos y
+regla de exclusión), lo divide en tareas pequeñas e implementa el módulo
+validando cada caso contra la especificación.
+
+Con ODD, el agente primero autoriza el cambio y explora el repositorio en modo
+de solo lectura. Así descubre si ya existe un módulo de usuarios, un calendario
+institucional o una política de permisos. Después resuelve las dudas de producto
+(por ejemplo, si hace falta aprobación administrativa), clasifica la tarea y, al
+tratarse de un cambio sustancial, crea un documento de seguimiento antes de
+implementar tarea por tarea.
+
+## Dónde queda la especificación
+
+La especificación es una herramienta de alineación, no un dogma obligatorio para
+cada línea de código. En SDD puede adoptarse de forma gradual: desde usarla como
+guía inicial (*Spec first*) o mantenerla anclada en el repositorio (*Spec
+anchored*), hasta convertirla en el propio código fuente sin edición manual
+(*Spec as source*).
+
+Sin embargo, imponer el mismo rigor a cualquier cambio menor genera fricción
+innecesaria. En tareas pequeñas y bien comprendidas, ODD permite avanzar
+directo tras explorar el código y comprobar el resultado, evitando escribir
+varios documentos para cambiar un detalle menor.
+
+> La pregunta no es "cuánto puedo documentar antes de programar", sino "qué
+> nivel de claridad necesita este trabajo para que el agente construya lo
+> correcto".
+
+## Verificación que sí da confianza
+
+Escribir instrucciones no basta si el agente no demuestra que las cumplió. Para
+sostener la confianza en producción, la verificación se apoya en tres prácticas:
+
+- **Explorar antes de editar**: en ODD, el modo de solo lectura obligatorio
+  evita que el modelo alucine archivos o dependencias, reduciendo drásticamente
+  el tiempo y los intentos necesarios para corregir un error.
+- **Pruebas automatizadas y revisión independiente**: cada cambio debe cerrar
+  con pruebas ejecutables reales y, cuando se tocan áreas sensibles como
+  contraseñas, permisos o datos irrecuperables, conviene que un segundo agente
+  independiente revise el resultado.
+- **Verificación dentro del bucle por tarea**: en ASDD, en lugar de dejar la
+  validación para el final, cada tarea sigue un ciclo de construir, comprobar,
+  medir el riesgo, revisar y corregir; si aparece una decisión que afecta al
+  núcleo del negocio, el agente la registra y espera aprobación humana.
+
+Estas dinámicas conviven bien con las disciplinas clásicas: TDD garantiza la
+corrección técnica del código, BDD alinea el comportamiento con negocio y SDD
+fija la dirección estratégica del sistema.
+
+## Errores que evitar
+
+- Aprobar especificaciones extensas o resúmenes finales de un agente sin leerlos
+  ni revisar los cambios reales en el código.
+- Creer que, por estar escrita en un documento o regla, la especificación
+  garantiza por sí sola que el agente la cumplirá.
+- Usar el mismo proceso pesado para todo, agotando al equipo con burocracia en
+  tareas triviales hasta que abandona el método en las tareas críticas.
+- Confundir rapidez con ausencia de control y dejar que el agente tome
+  decisiones de producto en solitario.
+
+La metodología es una herramienta para mantener el control y reducir el costo
+del cambio, no un ejercicio de estilo. Si una ceremonia no protege el producto,
+sobra.
+
+## Conclusión
+
+Ninguna metodología de programación con IA es universalmente correcta por sí
+sola. Los mejores resultados llegan al combinar ambos mundos: explorar como
+jardinero para descubrir qué funciona cuando hay incertidumbre y consolidar como
+arquitecta en especificaciones claras aquello que ya se entendió y no puede
+fallar. Si estás ordenando cómo trabaja tu equipo con agentes de IA y quieres
+intercambiar ideas sobre el enfoque, [escríbeme](/#contact).
